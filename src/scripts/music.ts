@@ -23,7 +23,7 @@ const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 
 export function createMusic() {
   let ctx: AudioContext | null = null;
-  let out: GainNode, tone: BiquadFilterNode, crackle: AudioBufferSourceNode | null = null;
+  let out: GainNode, analyser: AnalyserNode | null = null, tone: BiquadFilterNode, crackle: AudioBufferSourceNode | null = null;
   let timer: number | undefined;
   let area: Area = 'dist';
   let variant = 0;
@@ -39,6 +39,9 @@ export function createMusic() {
     tone.frequency.value = 2400;
     const comp = ctx.createDynamicsCompressor();
     tone.connect(out).connect(comp).connect(ctx.destination);
+    analyser = ctx.createAnalyser(); // para dibujar el ecualizador
+    analyser.fftSize = 1024;
+    comp.connect(analyser);
   }
 
   function note(t: number, n: number, dur: number, type: OscillatorType, vol: number) {
@@ -143,6 +146,12 @@ export function createMusic() {
       if (!ctx) return;
       clearInterval(timer);
       out.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
+    },
+    /** Niveles de frecuencia actuales (0–255), o null si todavía no sonó nada. */
+    levels(buf: Uint8Array) {
+      if (!analyser) return false;
+      analyser.getByteFrequencyData(buf);
+      return true;
     },
     setTrack(a: string, v: number) {
       if (a === area && v === variant) return;

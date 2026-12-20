@@ -38,9 +38,14 @@ Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data
 - La **carta del medio "suena" en el tocadiscos**: abajo se ve su ficha como Lado A (problema), Lado B (solución) y Bonus track (mi parte). Botón ▶ Reproducir con **música generada por código**; cada área tiene su sonido y cada proyecto su variación. Se pausa al cambiar de pestaña.
 - **Carta holográfica**: la del jugador (#00, en el hero) y la de tp-distribuidos.
 - **Modo Lista** para recruiters.
+- **Lámpara**: una luz cálida sigue al mouse sobre el paño, y la carta del jugador se inclina en 3D.
+- **Fichas de póker** junto a las flechas: una pila por área (tantas fichas como proyectos), clickeables como filtro.
+- **Filtro por tecnología** ("STACK"): solo las tecnologías clave (`KEY_TECH` en `index.astro`); resalta el chip en las cartas.
+- **Ecualizador** en el tocadiscos: barras que siguen la música (`music.levels()`), en el color de la carta que suena.
+- **Terminal escondida**: clic en la línea `$ ping martino.dev` abre una consola (`help`, `ls`, `open <n>`, `whoami`, `cv`, `contacto`, `clear`, `sudo`). Está oculta a propósito.
 - Áreas y colores: Sistemas distribuidos `#f0b25a`, Software y producto `#b49cff`, Redes `#5cc8ff`, Datos `#6fd08c`. Fondo de **mesa de juego**: paño verde (`--bg: #11342a`, `--felt: #15402f`) con grano y viñeta; la colección va sobre una mesa con borde de madera (`--wood: #5b3a22`) y detalles dorados (`--gold: #e8c48f`). Las cartas siguen oscuras para resaltar. Acento cobre `#e8ad62`.
 - Respetar `prefers-reduced-motion` en todo lo que se mueva.
-- Ideas aprobadas para más adelante: **expansiones por cuatrimestre** (un símbolo por cuatri en la esquina de cada carta).
+- Descartado: **expansiones por cuatrimestre** (el símbolo no se entendía; el cuatri ya figura en texto) y dados decorativos (no aportaban nada).
 - UPC Barcelona **no** va como proyecto (solo se menciona en "Sobre mí").
 
 ## Proyectos
@@ -63,7 +68,7 @@ Los repos clonados de Martino están en `repos_cv/` (dentro del proyecto, ignora
 2. ~~Poner el link de LinkedIn~~ (hecho el 2026-12-20).
 3. Escribir el README del repo `tp-distribuidos`, que está vacío: qué hace, diagrama, cómo correrlo (`make compose`…) y link al informe (`doc/Informe_TP_Diseño_Distribuidos.pdf`).
 4. Martino revisa: el inglés de los `.md` en `en/` y que `public/cv.pdf` no tenga datos sensibles.
-5. Opcional: expansiones por cuatrimestre; dominio propio.
+5. Opcional: dominio propio.
 
 ## Cosas que ya pasaron (para no repetirlas)
 

@@ -34,5 +34,15 @@ const home = `${base}${lang}/`;
     </nav>
   </header>
   <main><slot /></main>
+  <script>
+    // la lámpara sigue al mouse (quieta si se pide menos movimiento)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement;
+      addEventListener('pointermove', (e) => {
+        root.style.setProperty('--mx', `${e.clientX}px`);
+        root.style.setProperty('--my', `${e.clientY}px`);
+      }, { passive: true });
+    }
+  </script>
 </body>
 </html>
