@@ -28,6 +28,7 @@ Publicado en **https://martinonervi.github.io** desde el repo `Martinonervi/mart
 | Música generativa del tocadiscos (Web Audio API) | `src/scripts/music.ts` |
 | Dibujo de cada área en las cartas | `src/components/CardArt.astro` |
 | Foto (reemplaza el monograma "MN" de la carta del jugador) y CV | `public/foto.jpg`, `public/cv.pdf` |
+| Fuente del CV (HTML de una columna, apto ATS) y cómo regenerar el PDF; la versión con teléfono va en `cv/privado/` (ignorada) | `cv/cv.html`, `cv/README.md` |
 
 Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data), stars (1–3; 3 = holográfica), when ("2C 2026"), order (más alto = más nuevo), course, summary, wins[] (logros), problem (lado A), solution (lado B), mine (bonus track: mi parte), stack[], repo, team[]`.
 
@@ -38,6 +39,7 @@ Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data
 - La **carta del medio "suena" en el tocadiscos**: abajo se ve su ficha como Lado A (problema), Lado B (solución) y Bonus track (mi parte). Botón ▶ Reproducir con **música generada por código**; cada área tiene su sonido y cada proyecto su variación. Se pausa al cambiar de pestaña.
 - **Carta holográfica**: la del jugador (#00, en el hero) y la de tp-distribuidos.
 - **Modo Lista** para recruiters.
+- **Club de cartas** (el universo del sitio): la mesa está dentro de un salón. Arriba, una pared verde con franjas (`.club-wall`, su alto lo calcula un script en `Base.astro`) y zócalo de madera; abajo, piso de madera oscura. El logo es un cartel con borde dorado, la carta del jugador cuelga como un cuadro con la placa "SOCIO Nº 00", hay una lámpara colgante sobre la mesa (`.club-lamp`) y el tocadiscos va sobre un mueble de madera.
 - **Lámpara**: una luz cálida sigue al mouse sobre el paño, y la carta del jugador se inclina en 3D.
 - **Fichas de póker** junto a las flechas: una pila por área (tantas fichas como proyectos), clickeables como filtro.
 - **Filtro por tecnología** ("STACK"): solo las tecnologías clave (`KEY_TECH` en `index.astro`); resalta el chip en las cartas.
@@ -45,7 +47,7 @@ Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data
 - **Terminal escondida**: clic en la línea `$ ping martino.dev` abre una consola (`help`, `ls`, `open <n>`, `whoami`, `cv`, `contacto`, `clear`, `sudo`). Está oculta a propósito.
 - Áreas y colores: Sistemas distribuidos `#f0b25a`, Software y producto `#b49cff`, Redes `#5cc8ff`, Datos `#6fd08c`. Fondo de **mesa de juego**: paño verde (`--bg: #11342a`, `--felt: #15402f`) con grano y viñeta; la colección va sobre una mesa con borde de madera (`--wood: #5b3a22`) y detalles dorados (`--gold: #e8c48f`). Las cartas siguen oscuras para resaltar. Acento cobre `#e8ad62`.
 - Respetar `prefers-reduced-motion` en todo lo que se mueva.
-- Descartado: **expansiones por cuatrimestre** (el símbolo no se entendía; el cuatri ya figura en texto) dados decorativos (no aportaban nada), álbum de "cartas vistas" (ruido) sonidos de naipe y fichas (molestos) y transición animada de la carta a la página del proyecto (se trababa).
+- Descartado: **expansiones por cuatrimestre** (el símbolo no se entendía; el cuatri ya figura en texto) dados decorativos (no aportaban nada), álbum de "cartas vistas" (ruido) sonidos de naipe y fichas (molestos) transición animada de la carta a la página del proyecto (se trababa) y piano en el club (no quedó bien). El universo "espacio" quedó como idea a futuro: implicaría rediseñar todo sin cartas.
 - UPC Barcelona **no** va como proyecto (solo se menciona en "Sobre mí").
 
 ## Proyectos
@@ -67,7 +69,7 @@ Los repos clonados de Martino están en `repos_cv/` (dentro del proyecto, ignora
 1. ~~Completar los `[A COMPLETAR]` de FiuFlix, Redes y Ciencia de Datos~~ (hecho el 2026-12-19).
 2. ~~Poner el link de LinkedIn~~ (hecho el 2026-12-20).
 3. Escribir el README del repo `tp-distribuidos`, que está vacío: qué hace, diagrama, cómo correrlo (`make compose`…) y link al informe (`doc/Informe_TP_Diseño_Distribuidos.pdf`).
-4. Martino revisa: el inglés de los `.md` en `en/` y que `public/cv.pdf` no tenga datos sensibles.
+4. Martino revisa el inglés de los `.md` en `en/`. (`public/cv.pdf` ya no tiene el teléfono desde el 2026-12-20; la versión con teléfono está en `cv/privado/`.)
 5. Opcional: dominio propio.
 
 ## Cosas que ya pasaron (para no repetirlas)

@@ -21,6 +21,7 @@ const home = `${base}${lang}/`;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div class="club-wall" aria-hidden="true"></div>
   <header class="wrap topbar">
     <a href={home} class="logo">martino<span>@</span>nervi</a>
     <nav>
@@ -34,6 +35,19 @@ const home = `${base}${lang}/`;
     </nav>
   </header>
   <main><slot /></main>
+  <script>
+    // la pared del salón llega hasta la mesa; en las páginas sin mesa cubre todo
+    const wall = document.querySelector<HTMLElement>('.club-wall');
+    const table = document.getElementById('proyectos');
+    const sizeWall = () => {
+      if (!wall) return;
+      const h = table ? table.getBoundingClientRect().top + scrollY + 110 : document.documentElement.scrollHeight;
+      wall.style.height = `${Math.round(h)}px`;
+    };
+    sizeWall();
+    addEventListener('load', sizeWall);
+    new ResizeObserver(sizeWall).observe(document.body);
+  </script>
   <script>
     // la lámpara sigue al mouse (quieta si se pide menos movimiento)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
