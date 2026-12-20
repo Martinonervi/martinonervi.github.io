@@ -53,13 +53,13 @@
   <li>Sistema que procesa gigabytes de artículos de Wikipedia para varios clientes en etapas replicadas sobre RabbitMQ. Sobrevive a 37 caídas de nodos por corrida sin perder ni duplicar resultados, y es un 41 % más rápido con 2 GB que la versión anterior.</li>
   <li>Mi foco: middleware sobre RabbitMQ, log de escritura anticipada (WAL) con snapshots, chaos monkey y pruebas de punta a punta con Docker Compose. github.com/Martinonervi/tp-distribuidos</li>
 </ul>
-<h3>Alquiler de bicicletas distribuido — Rust, Tokio <span class="meta">· Programación Concurrente, 2026</span></h3>
+<h3>Alquiler de bicicletas distribuido — Rust, Actix, Tokio <span class="meta">· Programación Concurrente, 2026</span></h3>
 <ul>
-  <li>Sistema distribuido con modelo de actores y comunicación por TCP: elección de líder con el algoritmo Bully, pagos con Two-Phase Commit y funcionamiento sin red con relojes de Lamport. github.com/Martinonervi/bicicletas-distribuidas</li>
+  <li>Sistema distribuido con modelo de actores y comunicación por TCP: elección de líder con el algoritmo Bully, pagos con Two-Phase Commit y funcionamiento sin red: cada estación sigue alquilando y sincroniza su estado y sus cobros al reconectarse. github.com/Martinonervi/bicicletas-distribuidas</li>
 </ul>
 <h3>FiuFlix: API REST y bot de Telegram — Ruby, Sinatra, PostgreSQL <span class="meta">· Ingeniería de Software II, 2026</span></h3>
 <ul>
-  <li>API de recomendaciones de películas y bot que entiende lenguaje natural con Gemini, desarrollados con TDD y BDD (RSpec, Cucumber), deploy continuo y versionado semántico.</li>
+  <li>API de recomendaciones y bot con lenguaje natural (Gemini). Equipo Scrum con BDD y TDD (Cucumber, RSpec, 550+ tests) y CI/CD en GitLab con deploy a Kubernetes.</li>
 </ul>
 <h3>Juego de carreras multijugador — C++17, SDL2, Box2D, Qt <span class="meta">· Taller de Programación, 2025</span></h3>
 <ul>

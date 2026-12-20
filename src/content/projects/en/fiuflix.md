@@ -7,11 +7,11 @@ stars: 2
 when: "2C 2026"
 order: 26.1
 course: "Software Engineering II"
-summary: "A movie and series recommendation platform: a REST API and a Telegram bot that understands natural language, built with strict TDD and BDD."
-wins: ["Strict TDD, scenario by scenario", "Natural-language bot via Gemini", "Continuous deployment with semantic versioning"]
+summary: "A movie and series recommendation platform: a REST API and a Telegram bot that understands natural language, built as a team with Scrum, BDD and TDD, and shipped through a CI/CD pipeline."
+wins: ["150+ BDD scenarios and 550 tests", "CI/CD with deploys to Kubernetes", "Natural-language bot via Gemini"]
 problem: "A catalog of movies, series and miniseries where users log what they watch, rate it, build their list and ask for suggestions from Telegram."
-solution: "A Sinatra API with a Ruby domain model on PostgreSQL, and a bot that uses Gemini to detect the intent of each message; all driven by Gherkin scenarios and tests written before the code."
-stack: ["Ruby", "Sinatra", "Sequel", "PostgreSQL", "Cucumber", "RSpec", "Gemini"]
+solution: "A Sinatra API with a Ruby domain model on PostgreSQL, and a bot that uses Gemini to detect the intent of each message. Every story was first written as Gherkin scenarios, and every version goes through a pipeline that tests, packages and deploys it."
+stack: ["Ruby", "Sinatra", "PostgreSQL", "Cucumber", "RSpec", "Docker", "Kubernetes", "Gemini"]
 repo: "https://gitlab.com/martinonervi/ids2-nogoya-api"
 team: ["Martino Nervi", "Lucas Conde Cardó", "Pedro Ciliberto", "Tomás Pérez D'Angelo"]
 ---
@@ -23,14 +23,52 @@ FiuFlix is a toy Netflix built around recommendations. The platform uploads its 
 - log what they watched and rate it from 1 to 5;
 - check what's new in the catalog;
 - build their **My List** and share content with other users;
-- ask for suggestions: *to watch with someone* (based on the other person's taste), *step out of my comfort zone* or *just want to unwind*.
+- ask for three kinds of suggestions:
+  - *To watch with someone:* a movie from the genre the other person liked most (the one with the most 4- or 5-star ratings).
+  - *Step out of my comfort zone:* movies from the genre you've watched least.
+  - *Just want to unwind:* the API checks the weather in Buenos Aires (Open-Meteo). If it's raining it suggests dramas; if not, it avoids them.
 
 The bot has no fixed commands: it hands the message to Gemini, which picks out the intent and the data, and then it calls the API.
 
 ## How we worked
 
-Every user story started as Gherkin scenarios: the scenario failing first, then the steps, then unit tests for each domain object, and only then the implementation. The commits follow that rhythm, one per scenario or behavior. Every release bumped the version and was deployed from the GitLab pipeline.
+We were a team of four with a **Product Owner**, working in **Scrum** iterations with planning, review and retro. Every user story was agreed with the PO as acceptance criteria written in **Gherkin**, and those scenarios were both the spec and the acceptance test.
+
+We worked with **trunk-based development**: the four of us committed in small steps to the same branch, `main`. That is **continuous integration** in practice: everyone's code comes together all the time, and on every push the pipeline runs every test, so anything that breaks shows up right away.
+
+At the start, on the first stories, we did **pair programming** to get everyone on the same page about the design. We also followed a **commit convention** that ties each commit to its story and acceptance criterion, for example `feat-23.3: CE3 - Si el contenido no existe, se le informa a quien comparte`. That way every change can be traced back to what the PO asked for.
+
+## Hexagonal architecture
+
+Both the API and the bot follow **ports & adapters**. The domain sits in the middle and knows nothing about HTTP, PostgreSQL or Telegram. It talks to the outside world through ports, and each concrete technology is an adapter plugged in from outside.
+
+- **Driving side:** Sinatra routes in the API and Telegram messages in the bot. They hand the request to a **facade** per area (`SistemaCatalogo`, `SistemaCalificaciones`…), which delegates to the domain.
+- **Driven side:** the **repositories** on PostgreSQL, Gemini, the weather (Open-Meteo), OMDb for each movie's data, and even today's date.
+- **Dependency inversion:** adapters are created in one place (`app.rb`) and injected through constructors. Tests plug in a fake instead, so a scenario can pin down that it's raining today, and the bot is tested without calling Gemini.
+
+Inside the hexagon there's a **domain model**: objects are born valid, carry behavior rather than just data, and each area has its own business errors. **Repositories** take and return domain objects, never rows, and the schema evolves through Sequel **migrations** that run when the app starts. In the bot, the conversation is a state machine (**State pattern**): available, signing up or rating.
+
+## BDD and TDD
+
+Every scenario started red in **Cucumber**. Then came the steps, unit tests for each domain object with **RSpec**, and only then the implementation. The commits follow that rhythm, one per scenario or behavior.
+
+- **158 scenarios** across 21 features in the API.
+- **Over 550 unit tests** across the API and the bot.
+- External services are replaced with test doubles: **WebMock** fakes Gemini's HTTP responses, VCR records Telegram's, and there are fakes of the API and the AI for the bot's tests.
+- **75% minimum coverage** and **Rubocop**: if either fails, so does the pipeline.
+
+## CI/CD
+
+The Kubernetes environment (test and production) was set up in class together with the course staff. On top of it, the API and the bot each have their own **GitLab CI** pipeline:
+
+- **On every push:** Cucumber, RSpec, coverage and Rubocop run, and **gitleaks** checks that no secret was committed.
+- **On every release** (semantic versioning): the **Docker** image is built, pushed to the GitLab registry and deployed to the test environment on **Kubernetes**, with a smoke test that checks the right version is answering.
+- **Production:** the same deploy, with manual approval. That's **continuous delivery**: every release is ready to ship, and a person makes the final call.
+
+Images are built once: **the same image** goes to test and to production, and the only thing that changes is each environment's configuration (Kubernetes ConfigMap and Secret). Kubernetes updates it with a **rolling update**: it brings up the new version before taking down the old one, so the service never goes down. It also polls `/version` and restarts the app if it stops answering.
+
+The API reached **28 releases** during the term.
 
 ## Stack
 
-Ruby, Sinatra and Sequel on PostgreSQL for the API; Cucumber, RSpec, SimpleCov and Rubocop for quality; Docker for the environments.
+Ruby, Sinatra and Sequel on PostgreSQL for the API; Cucumber, RSpec, SimpleCov and Rubocop for quality; Docker, Kubernetes and GitLab CI for deployment.
