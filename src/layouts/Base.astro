@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import { UI, other, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title: string; description?: string; altPath: string }
+const { lang, title, description = '', altPath } = Astro.props;
+const t = UI[lang];
+const base = import.meta.env.BASE_URL;
+const home = `${base}${lang}/`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="alternate" hreflang={other(lang)} href={altPath} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="wrap topbar">
+    <a href={home} class="logo">martino<span>@</span>nervi</a>
+    <nav>
+      <a href={`${home}#proyectos`}>{t.navProjects}</a>
+      <a href={`${home}#sobre-mi`}>{t.navAbout}</a>
+      <a href={`${home}#contacto`}>{t.navContact}</a>
+      <div class="lang" role="group" aria-label={t.langSwitch}>
+        {lang === 'es' ? <span aria-current="true">ES</span> : <a href={altPath} hreflang="es">ES</a>}
+        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={altPath} hreflang="en">EN</a>}
+      </div>
+    </nav>
+  </header>
+  <main><slot /></main>
+</body>
+</html>
