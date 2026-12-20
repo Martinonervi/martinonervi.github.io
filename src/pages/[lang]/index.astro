@@ -1,0 +1,372 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CardArt from '../../components/CardArt.astro';
+import { AREAS, LANGS, UI, other, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const base = import.meta.env.BASE_URL;
+const projects = (await getCollection('projects', (e) => e.id.startsWith(`${lang}/`)))
+  .sort((a, b) => b.data.order - a.data.order)
+  .map((e) => ({ ...e.data, slug: e.id.split('/')[1], area: e.data.area as keyof typeof AREAS }));
+const detail = (slug: string) => `${base}${lang}/proyectos/${slug}/`;
+const holoCount = projects.filter((p) => p.stars === 3).length;
+---
+<Base lang={lang} title={`Martino Nervi — ${t.collection}`} description={t.heroLead} altPath={`${base}${other(lang)}/`}>
+
+  <section class="wrap hero" id="top">
+    <div class="hero-text">
+      <p class="mono ping">$ ping martino.dev — 64 bytes: ttl=online</p>
+      <h1>Martino Nervi</h1>
+      <p class="lead">{t.heroLead}</p>
+      <div class="actions">
+        <a class="btn solid" href="https://github.com/Martinonervi">GitHub</a>
+        <a class="btn" href="#contacto">LinkedIn</a>
+        <a class="btn" href={`${base}cv.pdf`}>{t.cv}</a>
+      </div>
+    </div>
+    <div class="player-wrap">
+      <article class="player" aria-label="Martino Nervi">
+        <span class="holo"></span>
+        <div class="band" style="background:#e9eef3;color:#1a222d"><span>{t.playerTag}</span><span>★★★★</span></div>
+        <div class="portrait">
+          <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#e8ad62" stroke-width="2"/><circle cx="60" cy="60" r="40" fill="none" stroke="#3a4757"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="36" fill="#e9eef3">MN</text></svg>
+          <img src={`${base}foto.jpg`} alt="Martino Nervi" onerror="this.remove()" />
+        </div>
+        <div class="pad">
+          <div class="pname">Martino Nervi</div>
+          <div class="mono small muted">{t.playerRole}</div>
+        </div>
+        <div class="pad label muted">{t.skills}</div>
+        <div class="pad chips">
+          <span class="chip" style="border-color:#f0b25a;color:#f6d9a6">{t.playerSkills[0]}</span>
+          <span class="chip" style="border-color:#5cc8ff;color:#bfe8ff">{t.playerSkills[1]}</span>
+          <span class="chip" style="border-color:#b49cff;color:#d6caff">{t.playerSkills[2]}</span>
+        </div>
+        <div class="pad small soft">Go · Rust · Python · C++ · Ruby</div>
+        <div class="pad small soft">{t.ta}</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="proyectos">
+    <div class="col-head">
+      <div>
+        <h2>{t.collection}</h2>
+        <p id="hint" class="muted" data-pack={t.hintPack} data-cards={t.hintCards} data-list={t.hintList}>{t.hintPack}</p>
+      </div>
+      <div class="modes" role="group" aria-label="Vista">
+        <button type="button" data-mode="cards" aria-pressed="true">{t.modeCards}</button>
+        <button type="button" data-mode="list" aria-pressed="false">{t.modeList}</button>
+      </div>
+    </div>
+
+    <div id="cards-mode">
+      <div class="filters" role="group">
+        <button type="button" data-filter="all" aria-pressed="true"><span class="dot" style="background:#e9eef3"></span>{t.all}</button>
+        {Object.entries(AREAS).map(([k, a]) => (
+          <button type="button" data-filter={k} aria-pressed="false" style={`--c:${a.color}`}><span class="dot" style={`background:${a.color}`}></span>{a[lang]}</button>
+        ))}
+      </div>
+
+      <div class="pack-zone" id="pack-zone">
+        <button type="button" class="pack" id="pack" aria-label={t.packAria}>
+          <span class="holo"></span>
+          <span class="tear"></span>
+          <span class="mono sp">{t.packEdition}</span>
+          <span class="pack-title">FIUBA</span>
+          <span class="mono sp">2025 — 2026</span>
+          <span class="mono pill">{projects.length} · {holoCount} holo</span>
+          <span class="mono open">{t.packOpen}</span>
+        </button>
+      </div>
+
+      <div id="deck" hidden>
+        <div class="stage" id="stage" tabindex="0" aria-roledescription="carrusel">
+          {projects.map((p, i) => {
+            const a = AREAS[p.area];
+            return (
+              <a class="card" href={detail(p.slug)} data-i={i} data-area={p.area} data-slug={p.slug} style={`--c:${a.color};--tint:${a.tint};animation-delay:${i * 90}ms`}>
+                {p.stars === 3 && <span class="holo"></span>}
+                <span class="band"><span>{p.code}</span><span>{'★'.repeat(p.stars)}</span></span>
+                <span class="ctitle">{p.title}</span>
+                <span class="mono small muted cmeta">{p.when} · {p.course}</span>
+                <span class="art"><CardArt area={p.area} /></span>
+                <span class="label muted wins-h">{t.wins}</span>
+                {p.wins.map((w) => <span class="win"><span style="color:var(--c)">▸</span>{w}</span>)}
+                <span class="grow"></span>
+                <span class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</span>
+              </a>
+            );
+          })}
+        </div>
+        <div class="controls">
+          <button type="button" id="prev" aria-label={t.prev}>←</button>
+          <span class="mono muted" id="counter" aria-live="polite"></span>
+          <button type="button" id="next" aria-label={t.next}>→</button>
+        </div>
+
+        <div class="player-deck">
+          <div class="turntable" aria-hidden="true">
+            <div class="platter" id="disc"><span class="label-disc" id="disc-label"></span></div>
+            <div class="arm"></div>
+          </div>
+          <div class="tracks">
+            {projects.map((p) => (
+              <div class="track" data-slug={p.slug} hidden style={`--c:${AREAS[p.area].color}`}>
+                <p class="mono small" style="color:var(--c);margin:0">{p.code} · {p.when} · {p.course}</p>
+                <h3>{p.title}</h3>
+                <p class="label" style="color:var(--c)">{t.sideA}</p><p class="soft">{p.problem}</p>
+                <p class="label" style="color:var(--c)">{t.sideB}</p><p class="soft">{p.solution}</p>
+                <p class="label" style="color:var(--c)">{t.bonus}</p><p class="soft">{p.mine}</p>
+                <div class="actions">
+                  <a class="btn gold" href={detail(p.slug)}>{t.readMore} →</a>
+                  {p.repo ? <a class="btn" href={p.repo}>{t.code}</a> : <span class="btn" aria-disabled="true">{t.onRequest}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="list-mode" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{t.colWhen}</th><th>{t.colProject}</th><th>{t.colArea}</th><th>{t.colStack}</th><th><span class="sr">Links</span></th></tr></thead>
+          <tbody>
+            {projects.map((p) => (
+              <tr>
+                <td class="mono muted">{p.when}</td>
+                <td><a href={detail(p.slug)} class="plain">{p.title}</a><div class="small muted">{p.course}</div></td>
+                <td><span class="area"><span class="dot" style={`background:${AREAS[p.area].color}`}></span>{AREAS[p.area][lang]}</span></td>
+                <td class="mono small muted">{p.stack.join(' · ')}</td>
+                <td>{p.repo ? <a href={p.repo}>{t.code}</a> : <span class="muted small">{t.onRequest}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap about" id="sobre-mi">
+    <h2>{t.about}</h2>
+    <div class="soft"><p>{t.about1}</p><p>{t.about2}</p></div>
+  </section>
+
+  <section class="wrap" id="contacto">
+    <div class="contact">
+      <div><h2>{t.talk}</h2><p class="muted">{t.talkSub}</p></div>
+      <div class="mono links">
+        <a href="mailto:martinonervi@gmail.com">martinonervi@gmail.com</a>
+        <a href="https://github.com/Martinonervi">github.com/Martinonervi</a>
+        <a href="#contacto">[TU LINKEDIN]</a>
+      </div>
+    </div>
+    <p class="mono small foot">© 2026 Martino Nervi</p>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 24px; }
+  .hero-text { flex: 999 1 460px; min-width: 0; }
+  .ping { color: var(--ok); font-size: 14px; margin: 0 0 12px; }
+  h1 { margin: 0; font-size: clamp(42px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 16px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .small { font-size: 12px; } .muted { color: var(--muted); } .soft { color: var(--soft); }
+  .player-wrap { flex: 1 1 290px; display: flex; justify-content: center; }
+  .player { position: relative; width: 290px; border-radius: 18px; border: 2px solid var(--text); background: var(--card); overflow: hidden; transform: rotate(3deg); padding-bottom: 16px; }
+  .band { display: flex; justify-content: space-between; padding: 10px 16px; font-family: var(--mono); font-size: 12px; font-weight: 500; }
+  .portrait { position: relative; margin: 16px 16px 0; height: 160px; border-radius: 12px; background: #243041; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pad { padding: 10px 16px 0; }
+  .pname { font-family: var(--display); font-weight: 600; font-size: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  #proyectos { padding-top: 72px; }
+  .col-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .col-head h2 { margin: 0; font-size: 32px; }
+  .col-head p { margin: 4px 0 0; font-size: 15px; }
+  .modes { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .modes button { border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; background: transparent; color: var(--muted); font: 500 14px Inter, sans-serif; cursor: pointer; }
+  .modes button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 13px Inter, sans-serif; cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--surface); border-color: var(--c, var(--text)); }
+
+  .pack-zone { display: flex; justify-content: center; padding: 40px 0 20px; }
+  .pack { position: relative; width: 270px; height: 400px; border-radius: 14px; border: 2px solid var(--accent); background: repeating-linear-gradient(135deg, #2a2112 0 14px, #32281a 14px 28px); color: #f6d9a6; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: transform .2s ease; }
+  .pack:hover { transform: rotate(-2deg) scale(1.02); }
+  .pack.opening { animation: rip .45s ease-in forwards; }
+  @keyframes rip { 40% { transform: rotate(4deg) scale(1.05); } to { transform: translateY(-40px) scale(.7); opacity: 0; } }
+  .tear { position: absolute; top: 34px; left: 0; right: 0; border-top: 2px dashed var(--accent); }
+  .sp { font-size: 12px; letter-spacing: .2em; }
+  .pack-title { font-family: var(--display); font-weight: 600; font-size: 34px; color: #fff3df; }
+  .pill { margin-top: 18px; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 999px; font-size: 12px; }
+  .open { position: absolute; bottom: 20px; font-size: 12px; color: #d4b27c; }
+
+  .stage { position: relative; height: 580px; overflow: hidden; margin-top: 12px; touch-action: pan-y; outline-offset: -2px; }
+  .card { position: absolute; left: 50%; top: 40px; width: 270px; margin-left: -135px; min-height: 410px; display: flex; flex-direction: column; border: 2px solid var(--c); border-radius: 16px; background: var(--card); color: var(--text); overflow: hidden; transition: transform .4s ease, opacity .4s ease, filter .4s ease; }
+  .card .holo { opacity: .45; }
+  .card:hover { color: var(--text); }
+  .card .band { background: var(--c); color: #1a222d; }
+  .card.dealt { animation: deal .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  @keyframes deal { from { transform: translateY(-240px) scale(.4) rotate(-25deg); opacity: 0; } }
+  .ctitle { padding: 14px 16px 0; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.2; }
+  .cmeta { padding: 4px 16px 0; }
+  .art { margin: 14px 16px 0; height: 96px; border-radius: 10px; background: var(--tint); display: block; overflow: hidden; }
+  .wins-h { padding: 14px 16px 2px; }
+  .win { display: flex; gap: 8px; padding: 3px 16px 0; font-size: 14px; color: var(--soft); }
+  .grow { flex: 1; }
+  .card .chips { padding: 14px 16px 16px; }
+  .controls { display: flex; justify-content: center; align-items: center; gap: 20px; }
+  .controls button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }
+  #counter { min-width: 60px; text-align: center; font-size: 13px; }
+
+  .player-deck { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: 40px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+  .turntable { position: relative; flex: none; width: 300px; height: 240px; border-radius: 14px; background: #2b2219; border: 1px solid #3d3125; }
+  .platter { position: absolute; left: 30px; top: 20px; width: 200px; height: 200px; border-radius: 50%; background: repeating-radial-gradient(circle, #141414 0 3px, #1b1b1b 3px 5px); display: flex; align-items: center; justify-content: center; animation: spin 3s linear infinite; }
+  .label-disc { width: 70px; height: 70px; border-radius: 50%; background: var(--c, #e8ad62); position: relative; }
+  .label-disc::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #131a22; }
+  .label-disc::before { content: ''; position: absolute; left: 50%; top: 8px; width: 2px; height: 14px; background: rgba(0,0,0,.35); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .arm { position: absolute; right: 28px; top: 24px; width: 6px; height: 150px; background: #9aa3ab; border-radius: 3px; transform-origin: top center; transform: rotate(22deg); }
+  .arm::before { content: ''; position: absolute; top: -8px; left: -7px; width: 20px; height: 20px; border-radius: 50%; background: #6b737b; }
+  .tracks { flex: 1 1 320px; min-width: 0; }
+  .track h3 { margin: 6px 0 14px; font-size: 26px; line-height: 1.2; }
+  .track .label { margin: 14px 0 2px; }
+  .track p.soft { margin: 0; }
+
+  .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; }
+  th { text-align: left; font: 500 12px var(--mono); color: var(--muted); padding: 12px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 14px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .plain { color: var(--text); font-weight: 500; }
+  .area { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .about { display: flex; flex-wrap: wrap; gap: 40px; padding-top: 80px; }
+  .about h2 { flex: 1 1 260px; margin: 0; font-size: 24px; }
+  .about div { flex: 999 1 540px; min-width: 0; }
+  .about p { margin: 0 0 14px; }
+  #contacto { padding-top: 72px; padding-bottom: 56px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 16px; padding: 32px; background: var(--surface); }
+  .contact h2 { margin: 0; font-size: 24px; }
+  .contact p { margin: 6px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
+  .foot { color: var(--muted); margin-top: 28px; }
+
+  @media (max-width: 640px) {
+    .stage { height: 600px; }
+    .card { width: 236px; margin-left: -118px; }
+    .player-deck { padding: 18px; }
+    .turntable { width: 100%; max-width: 300px; }
+  }
+</style>
+
+<script>
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const stage = $('#stage');
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.card'));
+  const tracks = Array.from(document.querySelectorAll<HTMLElement>('.track'));
+  const hint = $('#hint');
+  let filter = 'all';
+  let idx = 0;
+  let opened = false;
+
+  const visible = () => cards.filter((c) => filter === 'all' || c.dataset.area === filter);
+
+  function layout() {
+    const vis = visible();
+    const step = window.innerWidth < 640 ? 128 : 235;
+    cards.forEach((c) => {
+      const j = vis.indexOf(c);
+      if (j < 0) { c.hidden = true; return; }
+      c.hidden = false;
+      const off = j - idx, d = Math.abs(off), center = off === 0;
+      c.style.transform = `translateX(${off * step}px) translateY(${d * 22}px) rotate(${off * 5}deg) scale(${center ? 1 : 0.88})`;
+      c.style.zIndex = String(20 - d);
+      c.style.opacity = d > 2 ? '0' : '1';
+      c.style.filter = center ? 'none' : 'brightness(0.55) saturate(0.8)';
+      c.style.visibility = d > 2 ? 'hidden' : 'visible';
+      c.tabIndex = center ? 0 : -1;
+      c.setAttribute('aria-hidden', String(!center));
+    });
+    $('#counter').textContent = `${idx + 1} / ${vis.length}`;
+    const cur = vis[idx];
+    tracks.forEach((tr) => (tr.hidden = tr.dataset.slug !== cur?.dataset.slug));
+    const color = cur ? getComputedStyle(cur).getPropertyValue('--c') : '';
+    $('#disc-label').style.setProperty('--c', color);
+  }
+
+  const go = (n: number) => {
+    const len = visible().length;
+    idx = (n + len) % len;
+    layout();
+  };
+
+  cards.forEach((c) =>
+    c.addEventListener('click', (e) => {
+      const j = visible().indexOf(c);
+      if (j !== idx) { e.preventDefault(); go(j); }
+    }),
+  );
+  $('#prev').addEventListener('click', () => go(idx - 1));
+  $('#next').addEventListener('click', () => go(idx + 1));
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+  });
+  let startX: number | null = null;
+  stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+  });
+  window.addEventListener('resize', layout);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
+    b.addEventListener('click', () => {
+      filter = b.dataset.filter!;
+      document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      idx = 0;
+      layout();
+    }),
+  );
+
+  function showDeck(animate: boolean) {
+    opened = true;
+    $('#pack-zone').hidden = true;
+    $('#deck').hidden = false;
+    if (animate) cards.forEach((c) => c.classList.add('dealt'));
+    hint.textContent = hint.dataset.cards!;
+    layout();
+  }
+  $('#pack').addEventListener('click', () => {
+    const pack = $('#pack');
+    pack.classList.add('opening');
+    try { sessionStorage.setItem('packOpened', '1'); } catch {}
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => showDeck(true), reduce ? 0 : 420);
+  });
+  try { if (sessionStorage.getItem('packOpened')) showDeck(false); } catch {}
+
+  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const list = b.dataset.mode === 'list';
+      document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#cards-mode').hidden = list;
+      $('#list-mode').hidden = !list;
+      hint.textContent = list ? hint.dataset.list! : opened ? hint.dataset.cards! : hint.dataset.pack!;
+    }),
+  );
+</script>

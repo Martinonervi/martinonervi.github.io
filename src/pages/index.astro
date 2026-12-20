@@ -1,0 +1,17 @@
+---
+// La raíz manda a la versión en español (o en inglés si el navegador está en inglés).
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Martino Nervi</title>
+  <meta http-equiv="refresh" content={`0; url=${base}es/`} />
+  <script is:inline define:vars={{ base }}>
+    var l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+    location.replace(base + l + '/');
+  </script>
+</head>
+<body><a href={`${base}es/`}>Martino Nervi</a></body>
+</html>
