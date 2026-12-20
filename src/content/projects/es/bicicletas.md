@@ -11,7 +11,6 @@ summary: "Sistema de alquiler de bicicletas en Rust con el modelo de actores, el
 wins: ["Elección de líder con Bully", "Pagos con commit de dos fases", "Funciona offline con relojes de Lamport"]
 problem: "Alquilar y devolver bicicletas entre estaciones que tienen que ponerse de acuerdo sin un servidor central, cobrar sin perder ni duplicar pagos y seguir andando cuando algo se cae."
 solution: "Modelo de actores en Rust con tokio: las estaciones eligen líder con Bully, el alquiler se confirma con commit de dos fases entre el slot y pagos, y cada estación puede operar offline y sincronizar después."
-mine: "Participé en todo el sistema; me enfoqué en el proceso estación (sus actores y la comunicación entre estaciones) y en la documentación."
 stack: ["Rust", "Tokio", "Actores", "TCP", "2PC"]
 repo: "https://github.com/Martinonervi/bicicletas-distribuidas"
 team: ["Martino Nervi", "Francisco Serrano", "Ignacio Zanoni Mutti"]

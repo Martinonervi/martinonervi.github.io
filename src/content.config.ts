@@ -18,7 +18,6 @@ const projects = defineCollection({
     wins: z.array(z.string()),
     problem: z.string(),
     solution: z.string(),
-    mine: z.string(),
     stack: z.array(z.string()),
     repo: z.string().optional(),
     team: z.array(z.string()).optional(),

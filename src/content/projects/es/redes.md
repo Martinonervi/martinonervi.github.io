@@ -11,7 +11,6 @@ summary: "Dos trabajos de redes: transferencia confiable de archivos sobre UDP (
 wins: ["Transferencia confiable sobre UDP", "Stop & Wait vs. Go-Back-N con 10 % de pérdida", "NAT/PAT con reglas OpenFlow"]
 problem: "UDP no garantiza nada: hay que transferir archivos completos y en orden sobre un canal que pierde paquetes. Y en una red SDN, el switch no sabe hacer NAT: varios hosts privados tienen que salir a Internet compartiendo una sola IP pública."
 solution: "En el TP1, un protocolo de aplicación propio sobre una capa de transferencia confiable con Stop & Wait y Go-Back-N y un servidor concurrente. En el TP2, un controlador POX que hace NAT/PAT con ARP dinámico, mantiene el estado de las conexiones e instala reglas OpenFlow para que el switch traduzca solo."
-mine: "Participé en los dos TPs de punta a punta. En el TP1 me enfoqué en el cliente, el servidor y el protocolo de transferencia de archivos (paquetes, handshake y parsing de los ejecutables), con sus tests; en el TP2, en el controlador NAT/PAT junto con el resto del grupo."
 stack: ["Python", "UDP", "Mininet", "POX", "OpenFlow"]
 repo: ""
 team: ["Martino Nervi", "Lucca Margiotta", "Felipe Fialayre", "Ignacio Politti"]

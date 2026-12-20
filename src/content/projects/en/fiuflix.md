@@ -11,7 +11,6 @@ summary: "A movie and series recommendation platform: a REST API and a Telegram 
 wins: ["Strict TDD, scenario by scenario", "Natural-language bot via Gemini", "Continuous deployment with semantic versioning"]
 problem: "A catalog of movies, series and miniseries where users log what they watch, rate it, build their list and ask for suggestions from Telegram."
 solution: "A Sinatra API with a Ruby domain model on PostgreSQL, and a bot that uses Gemini to detect the intent of each message; all driven by Gherkin scenarios and tests written before the code."
-mine: "I worked across the whole system; in the API my focus was the user stories for rating content, My List (adding and removing), the likes and dislikes report and batch catalog uploads, each one from the Gherkin scenario to the Swagger docs. In the bot, error handling for the API and the AI provider."
 stack: ["Ruby", "Sinatra", "Sequel", "PostgreSQL", "Cucumber", "RSpec", "Gemini"]
 repo: "https://gitlab.com/martinonervi/ids2-nogoya-api"
 team: ["Martino Nervi", "Lucas Conde Cardó", "Pedro Ciliberto", "Tomás Pérez D'Angelo"]

@@ -11,7 +11,6 @@ summary: "Two networking projects: reliable file transfer over UDP (Stop & Wait 
 wins: ["Reliable transfer over UDP", "Stop & Wait vs. Go-Back-N at 10% packet loss", "NAT/PAT with OpenFlow rules"]
 problem: "UDP guarantees nothing: whole files have to arrive complete and in order over a channel that drops packets. And in an SDN network the switch can't do NAT on its own: several private hosts have to reach the outside world sharing a single public IP."
 solution: "In TP1, a custom application protocol on top of a reliable data transfer layer with Stop & Wait and Go-Back-N, plus a concurrent server. In TP2, a POX controller that does NAT/PAT with dynamic ARP, keeps connection state and installs OpenFlow rules so the switch does the translation by itself."
-mine: "I worked on both projects end to end. In TP1 I focused on the client, the server and the file transfer protocol (packets, handshake and command-line parsing), with their tests; in TP2, on the NAT/PAT controller together with the rest of the team."
 stack: ["Python", "UDP", "Mininet", "POX", "OpenFlow"]
 repo: ""
 team: ["Martino Nervi", "Lucca Margiotta", "Felipe Fialayre", "Ignacio Politti"]

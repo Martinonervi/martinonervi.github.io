@@ -11,7 +11,6 @@ summary: "Clasificador de sentimiento de reseñas de Amazon en español, de mode
 wins: ["F1-macro 0.739 en Kaggle", "Ensamble de tres transformers", "NLP en español"]
 problem: "Clasificar 51.000 reseñas de Amazon en español como negativas, neutras o positivas, evaluado con F1-macro en una competencia de Kaggle."
 solution: "Un ensamble de BETO cased, XLM-RoBERTa y BETO Sentiment, después de probar Naive Bayes, Random Forest y XGBoost sobre TF-IDF."
-mine: "Trabajo totalmente colaborativo: cada semana los cinco entrenábamos en paralelo el mismo modelo con distintas configuraciones e hiperparámetros, y entregábamos el mejor. También escribimos juntos el informe."
 stack: ["Python", "scikit-learn", "XGBoost", "Hugging Face Transformers"]
 repo: ""
 team: ["Martino Nervi", "Tomás Pérez D'Angelo", "Lucca Margiotta", "Juana Segura", "Felipe Fialayre"]

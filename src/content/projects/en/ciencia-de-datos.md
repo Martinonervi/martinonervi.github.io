@@ -11,7 +11,6 @@ summary: "A sentiment classifier for Spanish Amazon reviews, from classic models
 wins: ["0.739 macro-F1 on Kaggle", "Ensemble of three transformers", "NLP in Spanish"]
 problem: "Classify 51,000 Spanish Amazon reviews as negative, neutral or positive, scored by macro-F1 in a Kaggle competition."
 solution: "An ensemble of BETO cased, XLM-RoBERTa and BETO Sentiment, after trying Naive Bayes, Random Forest and XGBoost on TF-IDF."
-mine: "Fully collaborative work: every week the five of us trained the same model in parallel with different settings and hyperparameters, and submitted the best one. We also wrote the report together."
 stack: ["Python", "scikit-learn", "XGBoost", "Hugging Face Transformers"]
 repo: ""
 team: ["Martino Nervi", "Tomás Pérez D'Angelo", "Lucca Margiotta", "Juana Segura", "Felipe Fialayre"]

@@ -39,6 +39,8 @@ const home = `${base}${lang}/`;
     // la pared del salón llega hasta la mesa; en las páginas sin mesa cubre todo
     const wall = document.querySelector<HTMLElement>('.club-wall');
     const table = document.getElementById('proyectos');
+    // sin mesa, el zócalo va al pie de la página: se le deja lugar debajo del contenido
+    if (!table) document.body.classList.add('no-table');
     const sizeWall = () => {
       if (!wall) return;
       const h = table ? table.getBoundingClientRect().top + scrollY + 110 : document.documentElement.scrollHeight;

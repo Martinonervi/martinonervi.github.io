@@ -30,13 +30,13 @@ Publicado en **https://martinonervi.github.io** desde el repo `Martinonervi/mart
 | Foto (reemplaza el monograma "MN" de la carta del jugador) y CV | `public/foto.jpg`, `public/cv.pdf` |
 | Fuente del CV (HTML de una columna, apto ATS) y cómo regenerar el PDF; la versión con teléfono va en `cv/privado/` (ignorada) | `cv/cv.html`, `cv/README.md` |
 
-Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data), stars (1–3; 3 = holográfica), when ("2C 2026"), order (más alto = más nuevo), course, summary, wins[] (logros), problem (lado A), solution (lado B), mine (bonus track: mi parte), stack[], repo, team[]`.
+Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data), stars (1–3; 3 = holográfica), when ("2C 2026"), order (más alto = más nuevo), course, summary, wins[] (logros), problem (lado A), solution (lado B), stack[], repo, team[]`.
 
 ## Concepto de diseño (ya decidido)
 
 - **Colección de cartas coleccionables**: cada proyecto es una carta con banda del color de su área, estrellas de rareza, logros reales y stack.
 - Al entrar hay un **sobre cerrado "Edición FIUBA 2025–2026"**; al abrirlo, las cartas se reparten en **abanico** (flechas, swipe, teclado, filtros por área). Se recuerda en `sessionStorage`.
-- La **carta del medio "suena" en el tocadiscos**: abajo se ve su ficha como Lado A (problema), Lado B (solución) y Bonus track (mi parte). Botón ▶ Reproducir con **música generada por código**; cada área tiene su sonido y cada proyecto su variación. Se pausa al cambiar de pestaña.
+- La **carta del medio "suena" en el tocadiscos**: abajo se ve su ficha como Lado A (problema) y Lado B (solución). No hay sección de "mi parte": todo lo del TP se cuenta como del equipo. Botón ▶ Reproducir con **música generada por código**; cada área tiene su sonido y cada proyecto su variación. Se pausa al cambiar de pestaña.
 - **Carta holográfica**: la del jugador (#00, en el hero) y la de tp-distribuidos.
 - **Modo Lista** para recruiters.
 - **Club de cartas** (el universo del sitio): la mesa está dentro de un salón. Arriba, una pared verde con franjas (`.club-wall`, su alto lo calcula un script en `Base.astro`) y zócalo de madera; abajo, piso de madera oscura. El logo es un cartel con borde dorado, la carta del jugador cuelga como un cuadro con la placa "SOCIO Nº 00", hay una lámpara colgante sobre la mesa (`.club-lamp`) y el tocadiscos va sobre un mueble de madera.
@@ -58,7 +58,7 @@ Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data
 | `fiuflix` | API y bot de Telegram (Ruby, Sinatra, Cucumber, TDD/BDD) | Ingeniería de Software II | 2C 2026 | gitlab.com/martinonervi/ids2-nogoya-api y ids2-nogoya-bot | Completo |
 | `bicicletas` | Alquiler de bicicletas distribuido (Rust, actores, Bully, 2PC) | Programación Concurrente | 1C 2026 | github.com/Martinonervi/bicicletas-distribuidas (público) | Completo |
 | `redes` | TP1 + NAT/PAT con SDN (Mininet, POX) | Redes (TA048) | 1C 2026 | TP1: Martinonervi/TA048-Redes---20261C---Tp1 (privado). TP2: repo de un compañero (Martino participó) | Completo |
-| `ciencia-de-datos` | Clasificación de sentimiento (BETO + XLM-RoBERTa) | Ciencia de Datos | 1C 2026 | Martinonervi/TA047R-1C2026-GRUPO12 (privado) | Completo (TP2 confirmado; "mi parte" es colaborativa, según el informe) |
+| `ciencia-de-datos` | Clasificación de sentimiento (BETO + XLM-RoBERTa) | Ciencia de Datos | 1C 2026 | Martinonervi/TA047R-1C2026-GRUPO12 (privado) | Completo (TP2 confirmado) |
 | `gympass` | App móvil de gimnasios (React Native, Firebase, Mercado Pago) | Gestión del Desarrollo | 1C 2026 | github.com/Martinonervi/gympass (público) | Completo |
 | `need-for-speed` | Carreras multijugador cliente-servidor (C++) | Taller de Programación | 2C 2025 | github.com/Martinonervi/TpFinalNeedForSpeed (público) | Completo |
 
@@ -71,6 +71,12 @@ Los repos clonados de Martino están en `repos_cv/` (dentro del proyecto, ignora
 3. Escribir el README del repo `tp-distribuidos`, que está vacío: qué hace, diagrama, cómo correrlo (`make compose`…) y link al informe (`doc/Informe_TP_Diseño_Distribuidos.pdf`).
 4. Martino revisa el inglés de los `.md` en `en/`. (`public/cv.pdf` ya no tiene el teléfono desde el 2026-12-20; la versión con teléfono está en `cv/privado/`.)
 5. Opcional: dominio propio.
+6. **Revisión de textos de los TPs, de a un proyecto** (Martino dice qué le hace ruido y Claude reescribe ES + EN). tp-distribuidos ya está revisado: logros nuevos y diagramas de robustez del informe (Figuras 3 y 4) en `public/proyectos/tp-distribuidos/`, que se abren en un visor dentro de la página. Sigue **bicicletas**, después el resto.
+7. Textos generales del sitio (hero, Sobre mí, Contacto, bloque "Con qué trabajo"): hay una propuesta basada en el CV; falta que Martino la apruebe. Busca **pasantía de backend**.
+8. CV (`cv/cv.html`): Martino tiene que confirmar si ya aprobó Sistemas Distribuidos (está en materias destacadas) y si deja el intercambio a la UPC en 2027.
+9. Que los proyectos se vean aunque nadie abra el sobre (riesgo para recruiters apurados).
+10. Pushear el README de tp-distribuidos (está en `repos_cv/tp-distribuidos`, sin commitear) y fijar los mejores repos en GitHub.
+11. La Figura 4 del informe tiene las etiquetas Query 4 y Query 5 cruzadas; si Martino tiene el .drawio, corregirla.
 
 ## Cosas que ya pasaron (para no repetirlas)
 

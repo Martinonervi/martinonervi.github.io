@@ -8,10 +8,9 @@ when: "2C 2026"
 order: 26.2
 course: "Sistemas Distribuidos I"
 summary: "Sistema en Go que procesa gigabytes de artículos de Wikipedia en etapas replicadas sobre RabbitMQ y sobrevive a que se caiga cualquiera de sus nodos de procesamiento."
-wins: ["Sobrevive 37 caídas por corrida", "Cero resultados perdidos o duplicados", "41 % más rápido con 2 GB"]
+wins: ["Tolera la caída de cualquier etapa", "Cero resultados perdidos o duplicados", "Nodos caídos vuelven en 3 a 5 s"]
 problem: "Responder cinco consultas sobre datasets de Wikipedia para varios clientes a la vez, escalando con réplicas y sin perder datos si un nodo se cae."
 solution: "Etapas replicadas sobre RabbitMQ, con WAL y snapshots, receptores idempotentes y monitores que eligen líder y reviven nodos."
-mine: "Participé en todo el sistema; me enfoqué en el middleware, el worker base, las etapas Filter y Join, el WAL con snapshots, el chaos monkey y las pruebas automáticas de punta a punta."
 stack: ["Go", "RabbitMQ", "Docker", "Python"]
 repo: "https://github.com/Martinonervi/tp-distribuidos"
 team: ["Martino Nervi", "Francisco Serrano", "Felipe Fialayre"]
@@ -29,7 +28,22 @@ Los requisitos no funcionales eran la parte difícil:
 
 ## Arquitectura
 
-Un gateway recibe los datos por TCP y los publica en un pipeline de ~10 etapas replicadas (filter, stopwords, join, accumulator, reducer, sorter…) que se comunican solo a través de un middleware sobre RabbitMQ. La clave de reparto cambia según lo que necesita cada etapa: por artículo, por `(cliente, palabra)` o por cliente. El fin de datos de cada cliente viaja por las mismas colas que los datos, sin un canal de control aparte.
+Un gateway recibe los datos por TCP y los publica en un pipeline de ~10 etapas replicadas (filter, stopwords, join, accumulator, reducer, sorter…) que se comunican solo a través de un middleware sobre RabbitMQ. La clave de reparto cambia según lo que necesita cada etapa: por artículo, por `(cliente, palabra)` o por cliente. El fin de datos de cada cliente viaja por las mismas colas que los datos, sin un canal de control aparte. Todas las etapas comparten un worker base que se encarga de recibir, contar los fines de datos y cerrar de forma ordenada ante SIGTERM, y la topología (cuántas réplicas tiene cada etapa) se genera en Docker Compose a partir de un archivo de configuración.
+
+<figure class="diagram">
+<a href="/proyectos/tp-distribuidos/robustez-general.png"><img src="/proyectos/tp-distribuidos/robustez-general.png" alt="Diagrama de robustez del sistema: cliente, gateway, filter, image downloader, stopwords, join y la lógica de Q4 y Q5, conectados por colas hasta la cola de salida" width="1600" height="1851" loading="lazy"></a>
+<figcaption>Diagrama de robustez: qué datos pasa cada etapa a la siguiente y con qué clave se reparten. Tocá para verlo en grande.</figcaption>
+</figure>
+
+<details class="diagram-more">
+<summary>Ver el detalle de Q4 y Q5</summary>
+
+<figure class="diagram">
+<a href="/proyectos/tp-distribuidos/robustez-q4-q5.png"><img src="/proyectos/tp-distribuidos/robustez-q4-q5.png" alt="Detalle de Q4 y Q5: accumulators, reducer y sorter para el top 20; join average y above average filter para los artículos por encima del promedio" width="1049" height="727" loading="lazy"></a>
+<figcaption>Detalle de Q4 (top 20 de palabras) y Q5 (artículos por encima del promedio).</figcaption>
+</figure>
+
+</details>
 
 ## Cómo tolera las fallas
 
@@ -40,13 +54,9 @@ Un gateway recibe los datos por TCP y los publica en un pipeline de ~10 etapas r
 
 ## Resultados
 
-Lo probamos con un *chaos monkey* que mata un nodo al azar cada 3 segundos, monitores incluidos:
+Armamos pruebas de punta a punta (`make test`) que corren todo el sistema y comparan la salida de cada cliente contra una referencia secuencial, y un *chaos monkey* que mata un nodo al azar cada 3 segundos, monitores incluidos:
 
 - Las cinco consultas dieron **idénticas a la referencia** en todas las corridas, con hasta 37 caídas por corrida.
 - Los nodos vuelven en **3 a 5 segundos**.
 - Con 2 GB de datos, la versión final tarda **un 41 % menos** que la anterior sin tolerancia a fallas, gracias al control de prefetch y al armado de lotes por destino.
 - Con caídas continuas, el tiempo sube como mucho un 36 %.
-
-## Mi parte
-
-Trabajamos los tres sobre todo el sistema. Yo me enfoqué en el diseño y la implementación del **middleware** sobre RabbitMQ y el **worker base** (recepción, conteo de fines de datos, cierre ordenado con SIGTERM), las etapas **Filter y Join**, el **WAL con snapshots**, y la infraestructura de pruebas: **chaos monkey**, comparación automática contra una referencia y pruebas de punta a punta con `make test`, además de la configuración de Docker Compose.

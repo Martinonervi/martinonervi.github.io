@@ -28,6 +28,7 @@ body {
   background-attachment: fixed, scroll, scroll;
 }
 body > header, body > main { position: relative; z-index: 1; }
+body.no-table > main { padding-bottom: 180px; }
 .club-wall {
   position: absolute; left: 0; right: 0; top: 0; z-index: 0; pointer-events: none;
   background:

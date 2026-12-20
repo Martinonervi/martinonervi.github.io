@@ -11,7 +11,6 @@ summary: "App móvil que conecta empleados de empresas con una red de gimnasios:
 wins: ["Checkout de Mercado Pago con webhook", "Tres roles en una sola app", "Pase con QR validado en el gimnasio"]
 problem: "Conectar empleados de empresas con una red de gimnasios: que cada usuario entre a distintos gimnasios según su plan, que los gimnasios cobren por las visitas y que las empresas paguen por sus empleados."
 solution: "App en React Native con Expo y Firebase, con una experiencia distinta para cada rol, y un servidor en Express desplegado en Railway que crea los pagos en Mercado Pago y confirma las suscripciones por webhook."
-mine: "Participé en toda la app; me enfoqué en la integración con Mercado Pago Checkout Pro y en el flujo de reservas."
 stack: ["React Native", "Expo", "Firebase", "Express", "Mercado Pago", "Jest"]
 repo: "https://github.com/Martinonervi/gympass"
 team: ["Martino Nervi", "Tomás Pérez D'Angelo", "Francisco Serrano", "Juan Ignacio Moore", "Juan Pablo Pessat", "Jeanne Lefrais"]

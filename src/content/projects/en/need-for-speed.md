@@ -11,7 +11,6 @@ summary: "A client-server multiplayer racing game in C++, with Box2D physics, SD
 wins: ["Authoritative multiplayer server", "Physics and collisions with Box2D", "Lobby, upgrades and post-race stats"]
 problem: "A racing game where several players race at the same time over the network, without any client being able to cheat."
 solution: "An authoritative C++ server that simulates all of the physics and race logic, with a thread per client and protected queues; clients only send inputs and draw the state they receive."
-mine: "I worked across the whole game; my focus was the server logic: races, tracks, NPCs and stats."
 stack: ["C++17", "Box2D", "SDL2", "Qt", "YAML", "Sockets", "Threads"]
 repo: "https://github.com/Martinonervi/TpFinalNeedForSpeed"
 team: ["Martino Nervi", "Francisco Serrano", "Felipe Fialayre"]

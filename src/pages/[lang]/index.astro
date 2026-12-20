@@ -154,7 +154,6 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
                 <h3>{p.title}</h3>
                 <p class="label" style="color:var(--c)">{t.sideA}</p><p class="soft">{p.problem}</p>
                 <p class="label" style="color:var(--c)">{t.sideB}</p><p class="soft">{p.solution}</p>
-                <p class="label" style="color:var(--c)">{t.bonus}</p><p class="soft">{p.mine}</p>
                 <div class="actions">
                   <a class="btn gold" href={detail(p.slug)}>{t.readMore} →</a>
                   {p.repo ? <a class="btn" href={p.repo}>{t.code}</a> : <span class="btn" aria-disabled="true">{t.onRequest}</span>}

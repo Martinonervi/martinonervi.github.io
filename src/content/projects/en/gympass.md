@@ -11,7 +11,6 @@ summary: "A mobile app that connects company employees with a network of gyms: Q
 wins: ["Mercado Pago checkout with webhook", "Three roles in one app", "QR pass validated at the gym"]
 problem: "Connect company employees with a network of gyms: each user gets into different gyms depending on their plan, gyms get paid for visits, and companies pay for their employees."
 solution: "A React Native app with Expo and Firebase, with a different experience for each role, plus an Express server on Railway that creates Mercado Pago payments and confirms subscriptions through a webhook."
-mine: "I worked across the whole app; my focus was the Mercado Pago Checkout Pro integration and the booking flow."
 stack: ["React Native", "Expo", "Firebase", "Express", "Mercado Pago", "Jest"]
 repo: "https://github.com/Martinonervi/gympass"
 team: ["Martino Nervi", "Tomás Pérez D'Angelo", "Francisco Serrano", "Juan Ignacio Moore", "Juan Pablo Pessat", "Jeanne Lefrais"]

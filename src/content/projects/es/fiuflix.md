@@ -11,7 +11,6 @@ summary: "Plataforma de recomendaciones de películas y series: una API REST y u
 wins: ["TDD estricto, escenario por escenario", "Bot con lenguaje natural vía Gemini", "Deploy continuo con versionado semántico"]
 problem: "Un catálogo de películas, series y miniseries donde los usuarios registran lo que ven, lo califican, arman su lista y piden sugerencias desde Telegram."
 solution: "Una API en Sinatra con dominio en Ruby y PostgreSQL, y un bot que usa Gemini para detectar la intención del mensaje; todo guiado por escenarios Gherkin y tests escritos antes del código."
-mine: "Participé en todo el sistema; en la API me enfoqué en las historias de calificación de contenido, Mi Lista (agregar y eliminar), el reporte de likes y dislikes y la carga del catálogo por lotes, cada una desde el escenario Gherkin hasta el Swagger. En el bot, el manejo de errores de la API y de la IA."
 stack: ["Ruby", "Sinatra", "Sequel", "PostgreSQL", "Cucumber", "RSpec", "Gemini"]
 repo: "https://gitlab.com/martinonervi/ids2-nogoya-api"
 team: ["Martino Nervi", "Lucas Conde Cardó", "Pedro Ciliberto", "Tomás Pérez D'Angelo"]

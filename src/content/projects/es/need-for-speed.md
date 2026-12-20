@@ -11,7 +11,6 @@ summary: "Juego de carreras multijugador cliente-servidor en C++, con física en
 wins: ["Servidor autoritativo multijugador", "Física y colisiones con Box2D", "Lobby, mejoras y estadísticas post carrera"]
 problem: "Un juego de carreras donde varios jugadores corren a la vez por la red, sin que ningún cliente pueda hacer trampa."
 solution: "Un servidor autoritativo en C++ que simula toda la física y la lógica de la carrera, con un hilo por cliente y colas protegidas; los clientes solo mandan inputs y dibujan el estado que reciben."
-mine: "Participé en todo el juego; me enfoqué en la lógica del servidor: carreras, recorridos, NPCs y estadísticas."
 stack: ["C++17", "Box2D", "SDL2", "Qt", "YAML", "Sockets", "Threads"]
 repo: "https://github.com/Martinonervi/TpFinalNeedForSpeed"
 team: ["Martino Nervi", "Francisco Serrano", "Felipe Fialayre"]
