@@ -45,7 +45,7 @@ Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data
 - **Terminal escondida**: clic en la línea `$ ping martino.dev` abre una consola (`help`, `ls`, `open <n>`, `whoami`, `cv`, `contacto`, `clear`, `sudo`). Está oculta a propósito.
 - Áreas y colores: Sistemas distribuidos `#f0b25a`, Software y producto `#b49cff`, Redes `#5cc8ff`, Datos `#6fd08c`. Fondo de **mesa de juego**: paño verde (`--bg: #11342a`, `--felt: #15402f`) con grano y viñeta; la colección va sobre una mesa con borde de madera (`--wood: #5b3a22`) y detalles dorados (`--gold: #e8c48f`). Las cartas siguen oscuras para resaltar. Acento cobre `#e8ad62`.
 - Respetar `prefers-reduced-motion` en todo lo que se mueva.
-- Descartado: **expansiones por cuatrimestre** (el símbolo no se entendía; el cuatri ya figura en texto) y dados decorativos (no aportaban nada).
+- Descartado: **expansiones por cuatrimestre** (el símbolo no se entendía; el cuatri ya figura en texto) dados decorativos (no aportaban nada), álbum de "cartas vistas" (ruido) sonidos de naipe y fichas (molestos) y transición animada de la carta a la página del proyecto (se trababa).
 - UPC Barcelona **no** va como proyecto (solo se menciona en "Sobre mí").
 
 ## Proyectos
