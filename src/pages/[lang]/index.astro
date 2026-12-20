@@ -112,9 +112,13 @@ const holoCount = projects.filter((p) => p.stars === 3).length;
         </div>
 
         <div class="player-deck">
-          <div class="turntable" aria-hidden="true">
-            <div class="platter" id="disc"><span class="label-disc" id="disc-label"></span></div>
-            <div class="arm"></div>
+          <div class="deck-side">
+            <div class="turntable" id="turntable" aria-hidden="true">
+              <div class="platter" id="disc"><span class="label-disc" id="disc-label"></span></div>
+              <div class="arm"></div>
+            </div>
+            <button type="button" class="btn play" id="play" aria-pressed="false" data-play={t.play} data-pause={t.pause}><span class="ico" aria-hidden="true">▶</span><span class="txt">{t.play}</span></button>
+            <p class="small muted note">{t.musicNote}</p>
           </div>
           <div class="tracks">
             {projects.map((p) => (
@@ -231,13 +235,19 @@ const holoCount = projects.filter((p) => p.stars === 3).length;
   #counter { min-width: 60px; text-align: center; font-size: 13px; }
 
   .player-deck { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: 40px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-  .turntable { position: relative; flex: none; width: 300px; height: 240px; border-radius: 14px; background: #2b2219; border: 1px solid #3d3125; }
-  .platter { position: absolute; left: 30px; top: 20px; width: 200px; height: 200px; border-radius: 50%; background: repeating-radial-gradient(circle, #141414 0 3px, #1b1b1b 3px 5px); display: flex; align-items: center; justify-content: center; animation: spin 3s linear infinite; }
+  .turntable { position: relative; width: 300px; max-width: 100%; height: 240px; border-radius: 14px; background: #2b2219; border: 1px solid #3d3125; }
+  .platter { position: absolute; left: 30px; top: 20px; width: 200px; height: 200px; border-radius: 50%; background: repeating-radial-gradient(circle, #141414 0 3px, #1b1b1b 3px 5px); display: flex; align-items: center; justify-content: center; animation: spin 3s linear infinite; animation-play-state: paused; }
+  .turntable.playing .platter { animation-play-state: running; }
   .label-disc { width: 70px; height: 70px; border-radius: 50%; background: var(--c, #e8ad62); position: relative; }
   .label-disc::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #131a22; }
   .label-disc::before { content: ''; position: absolute; left: 50%; top: 8px; width: 2px; height: 14px; background: rgba(0,0,0,.35); }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .arm { position: absolute; right: 28px; top: 24px; width: 6px; height: 150px; background: #9aa3ab; border-radius: 3px; transform-origin: top center; transform: rotate(22deg); }
+  .arm { position: absolute; right: 28px; top: 24px; width: 6px; height: 150px; background: #9aa3ab; border-radius: 3px; transform-origin: top center; transform: rotate(8deg); transition: transform .6s ease; }
+  .turntable.playing .arm { transform: rotate(24deg); }
+  .deck-side { flex: none; width: 300px; max-width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .play { justify-content: center; }
+  .play[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+  .note { margin: 0; }
   .arm::before { content: ''; position: absolute; top: -8px; left: -7px; width: 20px; height: 20px; border-radius: 50%; background: #6b737b; }
   .tracks { flex: 1 1 320px; min-width: 0; }
   .track h3 { margin: 6px 0 14px; font-size: 26px; line-height: 1.2; }
@@ -272,6 +282,8 @@ const holoCount = projects.filter((p) => p.stars === 3).length;
 </style>
 
 <script>
+  import { createMusic } from '../../scripts/music';
+  const music = createMusic();
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
   const stage = $('#stage');
   const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.card'));
@@ -304,6 +316,7 @@ const holoCount = projects.filter((p) => p.stars === 3).length;
     tracks.forEach((tr) => (tr.hidden = tr.dataset.slug !== cur?.dataset.slug));
     const color = cur ? getComputedStyle(cur).getPropertyValue('--c') : '';
     $('#disc-label').style.setProperty('--c', color);
+    if (cur) music.setTrack(cur.dataset.area!, Number(cur.dataset.i));
   }
 
   const go = (n: number) => {
@@ -333,6 +346,22 @@ const holoCount = projects.filter((p) => p.stars === 3).length;
     if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
   });
   window.addEventListener('resize', layout);
+
+  const playBtn = $('#play') as HTMLButtonElement;
+  const setPlaying = (on: boolean) => {
+    playBtn.setAttribute('aria-pressed', String(on));
+    playBtn.querySelector('.ico')!.textContent = on ? '❚❚' : '▶';
+    playBtn.querySelector('.txt')!.textContent = on ? playBtn.dataset.pause! : playBtn.dataset.play!;
+    $('#turntable').classList.toggle('playing', on);
+  };
+  playBtn.addEventListener('click', () => {
+    const on = playBtn.getAttribute('aria-pressed') !== 'true';
+    on ? music.play() : music.stop();
+    setPlaying(on);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playBtn.getAttribute('aria-pressed') === 'true') { music.stop(); setPlaying(false); }
+  });
 
   document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
     b.addEventListener('click', () => {
