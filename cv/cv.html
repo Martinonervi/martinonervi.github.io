@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Martino Nervi — CV</title>
+<!-- CV en una sola columna y sin tablas, para que los ATS lo lean en orden.
+     Para regenerar los PDF: ver cv/README.md -->
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.38 Arial, Helvetica, sans-serif; color: #111; }
+  header { display: flex; gap: 16px; align-items: center; }
+  header img { width: 84px; height: 84px; object-fit: cover; border-radius: 6px; flex: none; }
+  h1 { margin: 0; font-size: 21pt; letter-spacing: .02em; }
+  .role { margin: 2px 0 4px; font-size: 11pt; font-weight: bold; color: #333; }
+  .contact { margin: 0; font-size: 9.2pt; color: #333; }
+  h2 { margin: 11px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #999; font-size: 10.5pt; text-transform: uppercase; letter-spacing: .06em; }
+  h3 { margin: 6px 0 1px; font-size: 10pt; }
+  .meta { font-weight: normal; color: #444; }
+  p { margin: 2px 0; }
+  ul { margin: 2px 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../public/foto.jpg" alt="Foto de Martino Nervi">
+  <div>
+    <h1>Martino Nervi</h1>
+    <p class="role">Estudiante de Ingeniería en Informática (FIUBA) · Desarrollador backend</p>
+    <p class="contact">Buenos Aires, Argentina · martinonervi@gmail.com<!--TELEFONO--></p>
+    <p class="contact">github.com/Martinonervi · linkedin.com/in/martinonervi · martinonervi.github.io</p>
+  </div>
+</header>
+
+<h2>Perfil</h2>
+<p>Estudiante avanzado de Ingeniería en Informática en busca de una pasantía como programador backend. Hice proyectos de sistemas distribuidos, redes y APIs REST en Go, Python, Rust y C++, con foco en tolerancia a fallas, pruebas automatizadas y trabajo en equipo con metodologías ágiles.</p>
+
+<h2>Educación</h2>
+<h3>Ingeniería en Informática — Universidad de Buenos Aires (FIUBA) <span class="meta">· Mar 2023 – actualidad</span></h3>
+<ul>
+  <li>Octavo cuatrimestre: 24 de 34 materias aprobadas, promedio 8,04.</li>
+  <li>Título intermedio: Bachiller Universitario en Ciencias de la Ingeniería, trayecto Informática (en trámite).</li>
+  <li>Materias destacadas: Sistemas Distribuidos, Redes, Programación Concurrente, Sistemas Operativos, Base de Datos, Teoría de Algoritmos, Algoritmos y Estructuras de Datos.</li>
+  <li>Intercambio académico en la Universitat Politècnica de Catalunya (UPC), Barcelona, en 2027.</li>
+</ul>
+
+<h2>Proyectos</h2>
+<h3>Pipeline distribuido tolerante a fallas — Go, RabbitMQ, Docker <span class="meta">· Sistemas Distribuidos I, 2026</span></h3>
+<ul>
+  <li>Sistema que procesa gigabytes de artículos de Wikipedia para varios clientes en etapas replicadas sobre RabbitMQ. Sobrevive a 37 caídas de nodos por corrida sin perder ni duplicar resultados, y es un 41 % más rápido con 2 GB que la versión anterior.</li>
+  <li>Mi foco: middleware sobre RabbitMQ, log de escritura anticipada (WAL) con snapshots, chaos monkey y pruebas de punta a punta con Docker Compose. github.com/Martinonervi/tp-distribuidos</li>
+</ul>
+<h3>Alquiler de bicicletas distribuido — Rust, Tokio <span class="meta">· Programación Concurrente, 2026</span></h3>
+<ul>
+  <li>Sistema distribuido con modelo de actores y comunicación por TCP: elección de líder con el algoritmo Bully, pagos con Two-Phase Commit y funcionamiento sin red con relojes de Lamport. github.com/Martinonervi/bicicletas-distribuidas</li>
+</ul>
+<h3>FiuFlix: API REST y bot de Telegram — Ruby, Sinatra, PostgreSQL <span class="meta">· Ingeniería de Software II, 2026</span></h3>
+<ul>
+  <li>API de recomendaciones de películas y bot que entiende lenguaje natural con Gemini, desarrollados con TDD y BDD (RSpec, Cucumber), deploy continuo y versionado semántico.</li>
+</ul>
+<h3>Juego de carreras multijugador — C++17, SDL2, Box2D, Qt <span class="meta">· Taller de Programación, 2025</span></h3>
+<ul>
+  <li>Arquitectura cliente-servidor con servidor autoritativo, sockets y threads, física con Box2D y despliegue en Docker. Me enfoqué en la lógica del servidor. github.com/Martinonervi/TpFinalNeedForSpeed</li>
+</ul>
+<p>Más proyectos (redes con SDN, app móvil con Mercado Pago, NLP con transformers) en martinonervi.github.io</p>
+
+<h2>Experiencia</h2>
+<h3>Ayudante ad honorem — Algoritmos y Estructuras de Datos, FIUBA <span class="meta">· Ago 2025 – actualidad</span></h3>
+<ul>
+  <li>Corrección de trabajos prácticos y parciales, clases de apoyo y resolución de consultas.</li>
+</ul>
+<h3>Asistente administrativo — Estudio jurídico MZ Abogados <span class="meta">· Mar 2024 – Jul 2025</span></h3>
+<ul>
+  <li>Facturación, pagos y gestión de documentación con información sensible.</li>
+</ul>
+
+<h2>Habilidades</h2>
+<ul>
+  <li>Lenguajes: Go, Python, Rust, C++, C, Ruby, JavaScript.</li>
+  <li>Backend y sistemas: APIs REST, RabbitMQ, sistemas distribuidos, concurrencia, TCP/IP, HTTP.</li>
+  <li>Bases de datos: SQL, PostgreSQL, MongoDB, Neo4j.</li>
+  <li>Herramientas: Docker, Git, GitHub, GitLab, CI/CD, Linux, shell scripting.</li>
+  <li>Prácticas: TDD, BDD, Scrum, Kanban, XP, revisión de código.</li>
+  <li>Idiomas: español nativo, inglés avanzado (B2).</li>
+</ul>
+
+</body>
+</html>

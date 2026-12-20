@@ -5,3 +5,6 @@ dist/
 
 # repos clonados para leer (algunos privados)
 repos_cv/
+
+# CV con teléfono: solo para mandar por mail, no se publica
+cv/privado/
