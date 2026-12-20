@@ -11,7 +11,7 @@ summary: "Sistema en Go que procesa gigabytes de artículos de Wikipedia en etap
 wins: ["Sobrevive 37 caídas por corrida", "Cero resultados perdidos o duplicados", "41 % más rápido con 2 GB"]
 problem: "Responder cinco consultas sobre datasets de Wikipedia para varios clientes a la vez, escalando con réplicas y sin perder datos si un nodo se cae."
 solution: "Etapas replicadas sobre RabbitMQ, con WAL y snapshots, receptores idempotentes y monitores que eligen líder y reviven nodos."
-mine: "Middleware, worker base, etapas Filter y Join, WAL con snapshots, chaos monkey y CI."
+mine: "Participé en todo el sistema; me enfoqué en el middleware, el worker base, las etapas Filter y Join, el WAL con snapshots, el chaos monkey y la CI."
 stack: ["Go", "RabbitMQ", "Docker", "Python"]
 repo: "https://github.com/Martinonervi/tp-distribuidos"
 team: ["Martino Nervi", "Francisco Serrano", "Felipe Fialayre"]
@@ -49,4 +49,4 @@ Lo probamos con un *chaos monkey* que mata un nodo al azar cada 3 segundos, moni
 
 ## Mi parte
 
-Diseñé e implementé el **middleware** sobre RabbitMQ y el **worker base** (recepción, conteo de fines de datos, cierre ordenado con SIGTERM), las etapas **Filter y Join**, el **WAL con snapshots**, y la infraestructura de pruebas: **chaos monkey**, comparación automática de resultados e integración continua, además de la configuración de Docker Compose.
+Trabajamos los tres sobre todo el sistema. Yo me enfoqué en el diseño y la implementación del **middleware** sobre RabbitMQ y el **worker base** (recepción, conteo de fines de datos, cierre ordenado con SIGTERM), las etapas **Filter y Join**, el **WAL con snapshots**, y la infraestructura de pruebas: **chaos monkey**, comparación automática de resultados e integración continua, además de la configuración de Docker Compose.

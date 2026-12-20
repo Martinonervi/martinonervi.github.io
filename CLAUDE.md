@@ -1,0 +1,71 @@
+# Portfolio de Martino Nervi — contexto para Claude Code
+
+Sitio personal de portfolio de Martino Nervi, estudiante de Ingeniería en Informática en FIUBA.
+Publicado en **https://martinonervi.github.io** desde el repo `Martinonervi/martinonervi.github.io`.
+
+## Reglas de trabajo
+
+- **Los commits, push y cualquier operación de git los hace Martino.** No correr `git add`, `git commit` ni `git push`. Al terminar un cambio, proponer el mensaje de commit (en presente, con prefijo `feat:`, `fix:`, `doc:` o `refactor:`).
+- Explicar en español y mantener los términos técnicos en inglés.
+- Antes de dar algo por terminado, correr `npm run build` y verificar que salgan las 17+ páginas sin errores.
+
+## Stack y deploy
+
+- **Astro 7** (sitio estático), TypeScript, sin framework de UI: la interactividad es JS vanilla dentro de `<script>` en los `.astro`.
+- Deploy con **GitHub Actions** (`.github/workflows/deploy.yml`): en cada push a `main` corre `npm ci` + `npm run build` y publica `dist/`. En Settings → Pages, el Source tiene que estar en **GitHub Actions**, no en "Deploy from a branch".
+- `astro.config.mjs`: `site: 'https://martinonervi.github.io'`, `base: '/'`.
+
+## Estructura
+
+| Qué | Dónde |
+|---|---|
+| Proyectos, un `.md` por idioma con el mismo nombre de archivo | `src/content/projects/es/*.md`, `src/content/projects/en/*.md` |
+| Esquema de los proyectos (frontmatter) | `src/content.config.ts` |
+| Textos de la UI en ES/EN y colores por área (`AREAS`) | `src/i18n.ts` |
+| Home: carta del jugador, sobre, abanico de cartas, tocadiscos, modo lista | `src/pages/[lang]/index.astro` |
+| Página de detalle de cada proyecto | `src/pages/[lang]/proyectos/[slug].astro` |
+| Raíz `/` → redirige a `/es/` o `/en/` según el navegador | `src/pages/index.astro` |
+| Música generativa del tocadiscos (Web Audio API) | `src/scripts/music.ts` |
+| Dibujo de cada área en las cartas | `src/components/CardArt.astro` |
+| Foto (reemplaza el monograma "MN" de la carta del jugador) y CV | `public/foto.jpg`, `public/cv.pdf` |
+
+Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data), stars (1–3; 3 = holográfica), when ("2C 2026"), order (más alto = más nuevo), course, summary, wins[] (logros), problem (lado A), solution (lado B), mine (bonus track: mi parte), stack[], repo, team[]`.
+
+## Concepto de diseño (ya decidido)
+
+- **Colección de cartas coleccionables**: cada proyecto es una carta con banda del color de su área, estrellas de rareza, logros reales y stack.
+- Al entrar hay un **sobre cerrado "Edición FIUBA 2025–2026"**; al abrirlo, las cartas se reparten en **abanico** (flechas, swipe, teclado, filtros por área). Se recuerda en `sessionStorage`.
+- La **carta del medio "suena" en el tocadiscos**: abajo se ve su ficha como Lado A (problema), Lado B (solución) y Bonus track (mi parte). Botón ▶ Reproducir con **música generada por código**; cada área tiene su sonido y cada proyecto su variación. Se pausa al cambiar de pestaña.
+- **Carta holográfica**: la del jugador (#00, en el hero) y la de tp-distribuidos.
+- **Modo Lista** para recruiters.
+- Áreas y colores: Sistemas distribuidos `#f0b25a`, Software y producto `#b49cff`, Redes `#5cc8ff`, Datos `#6fd08c`. Tema oscuro pero no negro (`--bg: #131a22`), acento cobre `#e8ad62`.
+- Respetar `prefers-reduced-motion` en todo lo que se mueva.
+- Ideas aprobadas para más adelante: **expansiones por cuatrimestre** (un símbolo por cuatri en la esquina de cada carta).
+- UPC Barcelona **no** va como proyecto (solo se menciona en "Sobre mí").
+
+## Proyectos
+
+| Archivo | Proyecto | Materia | Cuatri | Repo | Estado |
+|---|---|---|---|---|---|
+| `tp-distribuidos` | Pipeline distribuido tolerante a fallas (Go, RabbitMQ) | Sistemas Distribuidos I | 2C 2026 | github.com/Martinonervi/tp-distribuidos (público) | Completo |
+| `fiuflix` | API y bot de Telegram (Ruby, Sinatra, Cucumber, TDD/BDD) | Ingeniería de Software II | 2C 2026 | gitlab.com/martinonervi/ids2-nogoya-api y ids2-nogoya-bot | Completo |
+| `bicicletas` | Alquiler de bicicletas distribuido (Rust, actores, Bully, 2PC) | Programación Concurrente | 1C 2026 | github.com/Martinonervi/bicicletas-distribuidas (público) | Completo |
+| `redes` | TP1 + NAT/PAT con SDN (Mininet, POX) | Redes (TA048) | 1C 2026 | TP1: Martinonervi/TA048-Redes---20261C---Tp1 (privado). TP2: repo de un compañero (Martino participó) | Completo |
+| `ciencia-de-datos` | Clasificación de sentimiento (BETO + XLM-RoBERTa) | Ciencia de Datos | 1C 2026 | Martinonervi/TA047R-1C2026-GRUPO12 (privado) | Completo (TP2 confirmado; "mi parte" es colaborativa, según el informe) |
+| `gympass` | App móvil de gimnasios (React Native, Firebase, Mercado Pago) | Gestión del Desarrollo | 1C 2026 | github.com/Martinonervi/gympass (público) | Completo |
+| `need-for-speed` | Carreras multijugador cliente-servidor (C++) | Taller de Programación | 2C 2025 | github.com/Martinonervi/TpFinalNeedForSpeed (público) | Completo |
+
+Los repos clonados de Martino están en `repos_cv/` (dentro del proyecto, ignorado por git: hay repos privados).
+
+## Pendientes
+
+1. ~~Completar los `[A COMPLETAR]` de FiuFlix, Redes y Ciencia de Datos~~ (hecho el 2026-12-19).
+2. ~~Poner el link de LinkedIn~~ (hecho el 2026-12-20).
+3. Escribir el README del repo `tp-distribuidos`, que está vacío: qué hace, diagrama, cómo correrlo (`make compose`…) y link al informe (`doc/Informe_TP_Diseño_Distribuidos.pdf`).
+4. Martino revisa: el inglés de los `.md` en `en/` y que `public/cv.pdf` no tenga datos sensibles.
+5. Opcional: expansiones por cuatrimestre; dominio propio.
+
+## Cosas que ya pasaron (para no repetirlas)
+
+- Al descomprimir un zip en el Finder de macOS, **la carpeta `src` se reemplazó entera** y se borraron 20 archivos (se arregló con `git checkout HEAD~1 -- …`). Con Claude Code esto no aplica, porque se edita directo; si alguna vez hay un zip, usar `unzip -o` en la terminal.
+- En el README de GymPass había usuarios y contraseñas de prueba de Mercado Pago; se recomendó sacarlos.

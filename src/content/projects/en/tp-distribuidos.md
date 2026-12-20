@@ -11,7 +11,7 @@ summary: "A Go system that processes gigabytes of Wikipedia articles through rep
 wins: ["Survives 37 crashes per run", "Zero lost or duplicated results", "41% faster with 2 GB"]
 problem: "Answer five queries over Wikipedia datasets for several clients at once, scaling with replicas and without losing data when a node crashes."
 solution: "Replicated stages over RabbitMQ, with a WAL and snapshots, idempotent receivers and monitors that elect a leader and revive nodes."
-mine: "Middleware, base worker, Filter and Join stages, WAL with snapshots, chaos monkey and CI."
+mine: "I worked across the whole system; my focus was the middleware, the base worker, the Filter and Join stages, the WAL with snapshots, the chaos monkey and CI."
 stack: ["Go", "RabbitMQ", "Docker", "Python"]
 repo: "https://github.com/Martinonervi/tp-distribuidos"
 team: ["Martino Nervi", "Francisco Serrano", "Felipe Fialayre"]
@@ -49,4 +49,4 @@ We tested it with a *chaos monkey* that kills a random node every 3 seconds, mon
 
 ## My part
 
-I designed and built the RabbitMQ **middleware** and the **base worker** (message intake, end-of-data counting, graceful shutdown on SIGTERM), the **Filter and Join** stages, the **WAL with snapshots**, and the testing infrastructure: **chaos monkey**, automated result comparison and CI, plus the Docker Compose setup.
+The three of us worked across the whole system. My focus was designing and building the RabbitMQ **middleware** and the **base worker** (message intake, end-of-data counting, graceful shutdown on SIGTERM), the **Filter and Join** stages, the **WAL with snapshots**, and the testing infrastructure: **chaos monkey**, automated result comparison and CI, plus the Docker Compose setup.
