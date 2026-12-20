@@ -38,7 +38,7 @@ Frontmatter de un proyecto: `title, short, code (#01…), area (dist|sw|net|data
 - La **carta del medio "suena" en el tocadiscos**: abajo se ve su ficha como Lado A (problema), Lado B (solución) y Bonus track (mi parte). Botón ▶ Reproducir con **música generada por código**; cada área tiene su sonido y cada proyecto su variación. Se pausa al cambiar de pestaña.
 - **Carta holográfica**: la del jugador (#00, en el hero) y la de tp-distribuidos.
 - **Modo Lista** para recruiters.
-- Áreas y colores: Sistemas distribuidos `#f0b25a`, Software y producto `#b49cff`, Redes `#5cc8ff`, Datos `#6fd08c`. Tema oscuro pero no negro (`--bg: #131a22`), acento cobre `#e8ad62`.
+- Áreas y colores: Sistemas distribuidos `#f0b25a`, Software y producto `#b49cff`, Redes `#5cc8ff`, Datos `#6fd08c`. Fondo de **mesa de juego**: paño verde (`--bg: #11342a`, `--felt: #15402f`) con grano y viñeta; la colección va sobre una mesa con borde de madera (`--wood: #5b3a22`) y detalles dorados (`--gold: #e8c48f`). Las cartas siguen oscuras para resaltar. Acento cobre `#e8ad62`.
 - Respetar `prefers-reduced-motion` en todo lo que se mueva.
 - Ideas aprobadas para más adelante: **expansiones por cuatrimestre** (un símbolo por cuatri en la esquina de cada carta).
 - UPC Barcelona **no** va como proyecto (solo se menciona en "Sobre mí").
