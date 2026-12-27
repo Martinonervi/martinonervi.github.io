@@ -2,7 +2,7 @@
 // proyecto su propia variación. Todo se sintetiza con la Web Audio API,
 // así que no hay archivos de audio ni problemas de derechos de autor.
 
-type Area = 'dist' | 'sw' | 'net' | 'data';
+type Area = 'dist' | 'conc' | 'sw' | 'net' | 'data';
 
 const STEP_LOOKAHEAD = 0.12; // segundos que se agendan por adelantado
 const TICK_MS = 25;
@@ -14,6 +14,7 @@ const MAJOR_PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
 interface Style { bpm: number; root: number; scale: number[] }
 const STYLES: Record<Area, Style> = {
   dist: { bpm: 84, root: 57, scale: MINOR_PENTA }, // La menor
+  conc: { bpm: 108, root: 52, scale: MINOR_PENTA }, // Mi menor
   sw: { bpm: 100, root: 60, scale: MAJOR_PENTA }, // Do mayor
   net: { bpm: 92, root: 55, scale: MINOR_PENTA }, // Sol menor
   data: { bpm: 88, root: 62, scale: MAJOR_PENTA }, // Re mayor
@@ -104,6 +105,12 @@ export function createMusic() {
       if (s % 4 === 0) note(t, deg(4 + bar), 0.4, 'triangle', 0.06);
       if (s % 6 === 0) note(t, deg(6 + bar), 0.5, 'sine', 0.07);
       if (s % 8 === 0) thump(t, 0.25);
+    } else if (area === 'conc') {
+      // dos voces que se turnan, y en el último tiempo del compás suenan juntas
+      const beat = Math.floor((s % 16) / 4);
+      if (s % 2 === 0 && beat !== 1) note(t, deg((s / 2) % 4 + bar), 0.18, 'triangle', 0.06);
+      if (s % 2 === 0 && (beat === 1 || beat === 3)) note(t, deg(7 - ((s / 2) % 4)), 0.18, 'square', 0.02);
+      if (s % 4 === 0) thump(t, 0.26);
     } else if (area === 'sw') {
       const pat = [0, 2, 4, 2, 5, 4, 2, 1];
       if (s % 2 === 0) note(t, deg(pat[(s / 2) % pat.length] + (variant % 2)), 0.22, 'square', 0.025);

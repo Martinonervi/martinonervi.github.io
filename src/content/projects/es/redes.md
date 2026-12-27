@@ -8,11 +8,11 @@ when: "1C 2026"
 order: 26.04
 course: "Redes (TA048)"
 summary: "Dos trabajos de redes: transferencia confiable de archivos sobre UDP (Stop & Wait y Go-Back-N) y un NAT con traducción de puertos programado sobre SDN con POX y Mininet."
-wins: ["Transferencia confiable sobre UDP", "Stop & Wait vs. Go-Back-N con 10 % de pérdida", "NAT/PAT con reglas OpenFlow"]
-problem: "UDP no garantiza nada: hay que transferir archivos completos y en orden sobre un canal que pierde paquetes. Y en una red SDN, el switch no sabe hacer NAT: varios hosts privados tienen que salir a Internet compartiendo una sola IP pública."
+wins: ["Archivos completos aunque se pierda el 10 % de los paquetes", "Go-Back-N, hasta el doble de rápido que Stop & Wait", "NAT que traduce en el switch, no en el controlador"]
+problem: "Son dos trabajos separados, cada uno con su problema. TP1: UDP no garantiza nada, y hay que transferir archivos completos y en orden sobre un canal que pierde paquetes. TP2: varios hosts de una red privada tienen que salir a Internet compartiendo una sola IP pública, pero en una red SDN el switch no sabe hacer NAT por su cuenta."
 solution: "En el TP1, un protocolo de aplicación propio sobre una capa de transferencia confiable con Stop & Wait y Go-Back-N y un servidor concurrente. En el TP2, un controlador POX que hace NAT/PAT con ARP dinámico, mantiene el estado de las conexiones e instala reglas OpenFlow para que el switch traduzca solo."
 stack: ["Python", "UDP", "Mininet", "POX", "OpenFlow"]
-repo: ""
+repo: "https://github.com/Martinonervi/TA048-Redes-20261C-TPs"
 team: ["Martino Nervi", "Lucca Margiotta", "Felipe Fialayre", "Ignacio Politti"]
 ---
 
@@ -20,10 +20,19 @@ team: ["Martino Nervi", "Lucca Margiotta", "Felipe Fialayre", "Ignacio Politti"]
 
 Una aplicación cliente-servidor con dos operaciones, *upload* y *download*. La confiabilidad se resuelve en dos capas separadas:
 
-- **Protocolo de transferencia de archivos:** handshake inicial, paquetes de datos y fin de la transferencia.
-- **Transferencia confiable (RDT):** números de secuencia, ACKs, timeouts y retransmisiones, con dos variantes elegibles por parámetro: **Stop & Wait** y **Go-Back-N** (ventana de varios paquetes en vuelo).
+- **Protocolo de transferencia de archivos:** indica la operación y el nombre del archivo, y lo parte en fragmentos. No sabe nada de pérdidas.
+- **Transferencia confiable (RDT):** handshake, números de secuencia, ACKs, retransmisiones y cierre ordenado, con dos variantes elegibles por parámetro: **Stop & Wait** y **Go-Back-N** (hasta 10 paquetes en vuelo). El timeout no es fijo: se ajusta con el RTT medido, con la misma fórmula que usa TCP.
 
-El servidor atiende a varios clientes en paralelo, con un hilo por transferencia. Para medirlo se armó una topología en Mininet con 10 % de pérdida en el enlace del cliente. Go-Back-N fue más rápido en la mayoría de los escenarios con pérdida, aunque con archivos chicos Stop & Wait dio tiempos parecidos.
+El servidor atiende a varios clientes en paralelo, con un hilo por transferencia. Para medirlo armamos una topología en Mininet y comparamos los dos protocolos con y sin pérdida en el enlace del cliente. Estos son los tiempos promedio de descarga:
+
+| Archivo | Pérdida | Stop & Wait | Go-Back-N |
+|---|---|---|---|
+| 816 KB | 10 % | 2.7 s | **2.0 s** |
+| 3.3 MB | 10 % | 6.3 s | **4.6 s** |
+| 5.3 MB | 10 % | 10.7 s | **5.3 s** |
+| 5.3 MB | 0 % | 1.4 s | 1.4 s |
+
+Con pérdida, Go-Back-N ganó en todas las pruebas. Sin pérdida la ventaja desaparece, y en varias subidas Stop & Wait fue más rápido, porque no tiene el costo de manejar la ventana.
 
 ## TP2: NAT/PAT con SDN
 
@@ -34,4 +43,4 @@ La cátedra daba un switch OpenFlow controlado por POX que solo reescribía MACs
 - **Reglas en el switch:** por cada conexión se instalan dos reglas OpenFlow, una de ida y otra de vuelta, que reescriben IP, puerto y MAC. Después de eso el tráfico ya no pasa por el controlador.
 - **Liberación de puertos:** las reglas vencen tras 30 s sin tráfico. Cuando el switch avisa que se borraron, el controlador devuelve el puerto al pool.
 
-La topología final tiene tres hosts privados y uno público, y se probó con `ping`, `iperf` en TCP y UDP y Wireshark.
+La topología final tiene tres hosts privados y uno público, y se probó con `iperf` en TCP y UDP, mirando los paquetes en Wireshark y las reglas instaladas en el switch.

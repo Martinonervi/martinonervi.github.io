@@ -23,7 +23,7 @@ const { Content } = await render(entry);
   <article class="wrap project" style={`--c:${a.color};--tint:${a.tint}`}>
     <a href={`${base}${lang}/#proyectos`} class="back">{t.back}</a>
     <header>
-      <p class="mono meta"><span class="dot" style="background:var(--c)"></span>{p.code} · {a[lang]} · {p.when}</p>
+      <p class="mono meta"><span class="dot" style="background:var(--c)"></span>{p.code} · {a[lang]}{p.alsoArea && ` · ${AREAS[p.alsoArea][lang]}`} · {p.when}</p>
       <h1>{p.title}</h1>
       <p class="summary">{p.summary}</p>
       <dl>
@@ -32,7 +32,7 @@ const { Content } = await render(entry);
       </dl>
       <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
       <ul class="wins">{p.wins.map((w) => <li><span style="color:var(--c)">▸</span>{w}</li>)}</ul>
-      <div class="actions">{p.repo ? <a class="btn gold" href={p.repo}>{t.code} →</a> : <span class="btn" aria-disabled="true">{t.onRequest}</span>}</div>
+      <div class="actions">{p.repos ? p.repos.map((r) => <a class="btn gold" href={r.url}>{t.code}: {r.name} →</a>) : p.repo ? <a class="btn gold" href={p.repo}>{t.code} →</a> : <span class="btn" aria-disabled="true">{t.onRequest}</span>}</div>
     </header>
     <div class="prose"><Content /></div>
   </article>
@@ -73,11 +73,14 @@ const { Content } = await render(entry);
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
   .wins { list-style: none; padding: 0; margin: 18px 0 0; }
   .wins li { display: flex; gap: 8px; color: var(--soft); }
-  .actions { margin-top: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
   .prose { margin-top: 36px; color: var(--soft); font-size: 17px; line-height: 1.75; }
   .prose :global(h2) { color: var(--text); font-size: 24px; margin: 36px 0 8px; }
   .prose :global(strong) { color: var(--text); }
   /* diagramas del informe: una hoja clara apoyada sobre la mesa */
+  .prose :global(table) { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin: 20px 0; border-collapse: collapse; font-size: 15px; }
+  .prose :global(th), .prose :global(td) { padding: 9px 22px 9px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  .prose :global(th) { font: 500 12px var(--mono); color: var(--gold); }
   .prose :global(figure.diagram) { margin: 28px auto; max-width: 640px; }
   .prose :global(details .diagram) { max-width: none; }
   .prose :global(.diagram a) { display: block; padding: 14px; border-radius: 6px; background: #f7f1e3; box-shadow: 0 0 0 1px #2a1a0e, 0 16px 34px rgba(0,0,0,.5); transition: transform .15s; }

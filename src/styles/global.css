@@ -50,8 +50,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
 /* cartel de entrada: el logo como placa con borde dorado */
 .logo { display: inline-block; line-height: 1.3; padding: 8px 16px 7px; border: 2px solid var(--gold); border-radius: 8px;
   background: #2a1a0e; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 3px #2a1a0e, inset 0 0 0 4px rgba(232, 196, 143, 0.35); }
-.logo::after { content: 'CLUB · EDICIÓN FIUBA 2025–2026'; display: block; margin-top: 2px; font: 500 9px var(--mono); letter-spacing: 0.18em; color: #c9a676; }
-html[lang='en'] .logo::after { content: 'CLUB · FIUBA EDITION 2025–2026'; }
 .logo span { color: var(--gold); }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px; }
 .topbar nav > a { color: var(--muted); }
@@ -77,14 +75,14 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 /* lámpara colgante sobre la mesa, con su cono de luz */
 .club-lamp { position: absolute; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; z-index: 0; }
 .club-lamp i { position: absolute; display: block; }
-.club-lamp .cord { left: -1px; top: -360px; width: 2px; height: 300px; background: linear-gradient(transparent, #2a1a0e 30%); }
+.club-lamp .cord { left: -1px; top: -150px; width: 2px; height: 90px; background: linear-gradient(transparent, #2a1a0e 30%); }
 .club-lamp .shade { left: -48px; top: -62px; width: 96px; height: 30px; background: linear-gradient(#f0d29c, #b58f58); clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%); }
 .club-lamp .shade::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: -4px; height: 8px; border-radius: 50%; background: #fff4d6; box-shadow: 0 0 24px 8px rgba(255, 236, 190, 0.55); }
 .club-lamp .cone { left: -460px; top: -32px; width: 920px; height: 620px; mix-blend-mode: screen;
   background: linear-gradient(rgba(255, 236, 190, 0.11), rgba(255, 236, 190, 0.03) 55%, transparent 85%);
   clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
 @media (max-width: 700px) {
-  .club-lamp .cord { top: -150px; height: 90px; }
+  .club-lamp .cord { top: -108px; height: 48px; }
   .club-lamp .cone { left: -220px; width: 440px; height: 460px; }
 }
 

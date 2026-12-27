@@ -9,7 +9,8 @@ const projects = defineCollection({
     title: z.string(),
     short: z.string(),
     code: z.string(),
-    area: z.enum(['dist', 'sw', 'net', 'data']),
+    area: z.enum(['dist', 'conc', 'sw', 'net', 'data']), // define el color, el dibujo y la música
+    alsoArea: z.enum(['dist', 'conc', 'sw', 'net', 'data']).optional(), // segunda área: aparece también en ese filtro
     stars: z.number().min(1).max(3),
     when: z.string(),
     order: z.number(),
@@ -20,6 +21,8 @@ const projects = defineCollection({
     solution: z.string(),
     stack: z.array(z.string()),
     repo: z.string().optional(),
+    // para proyectos con más de un repo: reemplaza a `repo`
+    repos: z.array(z.object({ name: z.string(), url: z.string() })).optional(),
     team: z.array(z.string()).optional(),
   }),
 });

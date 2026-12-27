@@ -9,18 +9,24 @@ order: 26.1
 course: "Software Engineering II"
 summary: "A movie and series recommendation platform: a REST API and a Telegram bot that understands natural language, built as a team with Scrum, BDD and TDD, and shipped through a CI/CD pipeline."
 wins: ["150+ BDD scenarios and 550 tests", "CI/CD with deploys to Kubernetes", "Natural-language bot via Gemini"]
-problem: "A catalog of movies, series and miniseries where users log what they watch, rate it, build their list and ask for suggestions from Telegram."
+problem: "Build an application where the user interacts with a Telegram bot, which passes the requests on to an API. The API holds the business logic: what each user watched, their ratings, what they share with others and the suggestions of what to watch."
 solution: "A Sinatra API with a Ruby domain model on PostgreSQL, and a bot that uses Gemini to detect the intent of each message. Every story was first written as Gherkin scenarios, and every version goes through a pipeline that tests, packages and deploys it."
 stack: ["Ruby", "Sinatra", "PostgreSQL", "Cucumber", "RSpec", "Docker", "Kubernetes", "Gemini"]
-repo: "https://gitlab.com/martinonervi/ids2-nogoya-api"
+repos: [{ name: "API", url: "https://gitlab.com/martinonervi/ids2-nogoya-api" }, { name: "Bot", url: "https://gitlab.com/martinonervi/ids2-nogoya-bot" }]
 team: ["Martino Nervi", "Lucas Conde Cardó", "Pedro Ciliberto", "Tomás Pérez D'Angelo"]
 ---
 
 ## What it does
 
-FiuFlix is a toy Netflix built around recommendations. The platform uploads its catalog of movies, series and miniseries (with seasons and episodes) in batches. Users sign up from Telegram and from there they can:
+FiuFlix is a recommendation system that plugs into a streaming platform; in this project, a simulated Netflix. The platform uses the API to:
 
-- log what they watched and rate it from 1 to 5;
+- upload its catalog of movies, series and miniseries (with seasons and episodes) in batches;
+- report every time a user watches something, which goes into their history;
+- check like and dislike reports for each title.
+
+Users link their account from Telegram with their email, and from there they can:
+
+- rate what they watched from 1 to 5: when the report arrives, the bot asks them automatically;
 - check what's new in the catalog;
 - build their **My List** and share content with other users;
 - ask for three kinds of suggestions:
@@ -36,7 +42,12 @@ We were a team of four with a **Product Owner**, working in **Scrum** iterations
 
 We worked with **trunk-based development**: the four of us committed in small steps to the same branch, `main`. That is **continuous integration** in practice: everyone's code comes together all the time, and on every push the pipeline runs every test, so anything that breaks shows up right away.
 
-At the start, on the first stories, we did **pair programming** to get everyone on the same page about the design. We also followed a **commit convention** that ties each commit to its story and acceptance criterion, for example `feat-23.3: CE3 - Si el contenido no existe, se le informa a quien comparte`. That way every change can be traced back to what the PO asked for.
+At the start, on the first stories, we did **pair programming** to get everyone on the same page about the design. We also followed a **commit convention**: the type of change, the story number and what was done. Most commits are small steps, and when a scenario starts passing, the commit carries its name. For example (in Spanish, as we wrote them):
+
+- `feat-23.3: Sistema deberia fallar al compartir el nombre de un capitulo de una serie`
+- `feat-23.3: CE4 - Si se intenta compartir un capítulo, se le informa a quien comparte…`
+
+That way, most changes can be traced back to the story the PO asked for.
 
 ## Hexagonal architecture
 
@@ -50,7 +61,7 @@ Inside the hexagon there's a **domain model**: objects are born valid, carry beh
 
 ## BDD and TDD
 
-Every scenario started red in **Cucumber**. Then came the steps, unit tests for each domain object with **RSpec**, and only then the implementation. The commits follow that rhythm, one per scenario or behavior.
+Every scenario started red in **Cucumber**. Then came the steps, unit tests for each domain object with **RSpec**, and only then the implementation. The commits follow that rhythm: several small steps until the scenario passes.
 
 - **158 scenarios** across 21 features in the API.
 - **Over 550 unit tests** across the API and the bot.
@@ -65,7 +76,7 @@ The Kubernetes environment (test and production) was set up in class together wi
 - **On every release** (semantic versioning): the **Docker** image is built, pushed to the GitLab registry and deployed to the test environment on **Kubernetes**, with a smoke test that checks the right version is answering.
 - **Production:** the same deploy, with manual approval. That's **continuous delivery**: every release is ready to ship, and a person makes the final call.
 
-Images are built once: **the same image** goes to test and to production, and the only thing that changes is each environment's configuration (Kubernetes ConfigMap and Secret). Kubernetes updates it with a **rolling update**: it brings up the new version before taking down the old one, so the service never goes down. It also polls `/version` and restarts the app if it stops answering.
+Images are built once: **the same image** goes to test and to production, and the only thing that changes is each environment's configuration (Kubernetes ConfigMap and Secret). Deploys are **blue-green**, set up on the course's cluster: the new version starts alongside the current one, and then traffic switches from one to the other. Kubernetes also polls `/version` and restarts the app if it stops answering.
 
 The API reached **28 releases** during the term.
 

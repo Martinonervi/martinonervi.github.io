@@ -15,7 +15,6 @@ const projects = (await getCollection('projects', (e) => e.id.startsWith(`${lang
   .sort((a, b) => b.data.order - a.data.order)
   .map((e) => ({ ...e.data, slug: e.id.split('/')[1], area: e.data.area as keyof typeof AREAS }));
 const detail = (slug: string) => `${base}${lang}/proyectos/${slug}/`;
-const holoCount = projects.filter((p) => p.stars === 3).length;
 // filtro por tecnología: solo las principales, con cuántos proyectos las usan
 const KEY_TECH = ['Go', 'Rust', 'Python', 'C++17', 'Ruby', 'React Native', 'RabbitMQ', 'Docker', 'PostgreSQL', 'Firebase', 'Mininet', 'Hugging Face Transformers'];
 const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.includes(tech)).length })).filter((x) => x.n > 0);
@@ -95,7 +94,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
           <span class="mono sp">{t.packEdition}</span>
           <span class="pack-title">FIUBA</span>
           <span class="mono sp">2025 — 2026</span>
-          <span class="mono pill">{projects.length} · {holoCount} holo</span>
+          <span class="mono pill">{projects.length} {t.packCount}</span>
           <span class="mono open">{t.packOpen}</span>
         </button>
       </div>
@@ -105,7 +104,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
           {projects.map((p, i) => {
             const a = AREAS[p.area];
             return (
-              <a class="card" href={detail(p.slug)} data-i={i} data-area={p.area} data-slug={p.slug} data-stack={p.stack.join('|')} style={`--c:${a.color};--tint:${a.tint};animation-delay:${i * 90}ms`}>
+              <a class="card" href={detail(p.slug)} data-i={i} data-areas={[p.area, p.alsoArea].filter(Boolean).join(' ')} data-slug={p.slug} data-stack={p.stack.join('|')} style={`--c:${a.color};--tint:${a.tint};animation-delay:${i * 90}ms`}>
                 {p.stars === 3 && <span class="holo"></span>}
                 <span class="band"><span>{p.code}</span><span>{'★'.repeat(p.stars)}</span></span>
                 <span class="ctitle">{p.title}</span>
@@ -123,18 +122,6 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
           <button type="button" id="prev" aria-label={t.prev}>←</button>
           <span class="mono muted" id="counter" aria-live="polite"></span>
           <button type="button" id="next" aria-label={t.next}>→</button>
-          <div class="chips-bank" role="group" aria-label={t.chipsAria}>
-            {Object.entries(AREAS).map(([k, a]) => {
-              const n = projects.filter((p) => p.area === k).length;
-              return (
-                <button type="button" class="stack" data-filter={k} aria-pressed="false" style={`--c:${a.color}`} aria-label={`${a[lang]}: ${n}`} title={a[lang]}>
-                  <span class="stack-top" aria-hidden="true">{n}</span>
-                  {Array.from({ length: Math.max(n * 2, 2) }, () => <span class="poker" aria-hidden="true"></span>)}
-                  <span class="stack-name" aria-hidden="true">{a.short[lang]}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         <div class="player-deck">
@@ -156,7 +143,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
                 <p class="label" style="color:var(--c)">{t.sideB}</p><p class="soft">{p.solution}</p>
                 <div class="actions">
                   <a class="btn gold" href={detail(p.slug)}>{t.readMore} →</a>
-                  {p.repo ? <a class="btn" href={p.repo}>{t.code}</a> : <span class="btn" aria-disabled="true">{t.onRequest}</span>}
+                  {p.repos ? p.repos.map((r) => <a class="btn" href={r.url}>{t.code}: {r.name}</a>) : p.repo ? <a class="btn" href={p.repo}>{t.code}</a> : <span class="btn" aria-disabled="true">{t.onRequest}</span>}
                 </div>
               </div>
             ))}
@@ -174,9 +161,9 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
               <tr>
                 <td class="mono muted">{p.when}</td>
                 <td><a href={detail(p.slug)} class="plain">{p.title}</a><div class="small muted">{p.course}</div></td>
-                <td><span class="area"><span class="dot" style={`background:${AREAS[p.area].color}`}></span>{AREAS[p.area][lang]}</span></td>
+                <td>{[p.area, p.alsoArea].map((k) => k && <div class="area"><span class="dot" style={`background:${AREAS[k].color}`}></span>{AREAS[k][lang]}</div>)}</td>
                 <td class="mono small muted">{p.stack.join(' · ')}</td>
-                <td>{p.repo ? <a href={p.repo}>{t.code}</a> : <span class="muted small">{t.onRequest}</span>}</td>
+                <td>{p.repos ? p.repos.map((r) => <div style="white-space:nowrap"><a href={r.url}>{t.code}: {r.name}</a></div>) : p.repo ? <a href={p.repo}>{t.code}</a> : <span class="muted small">{t.onRequest}</span>}</td>
               </tr>
             ))}
           </tbody>
@@ -187,7 +174,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
 
   <section class="wrap about" id="sobre-mi">
     <h2>{t.about}</h2>
-    <div class="soft"><p>{t.about1}</p><p>{t.about2}</p></div>
+    <div class="soft">{t.aboutText.map((x) => <p>{x}</p>)}</div>
   </section>
 
   <section class="wrap" id="contacto">
@@ -245,7 +232,6 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
   #proyectos { position: relative; margin-top: 128px; padding-top: 40px; padding-bottom: 44px; border-radius: 48px; border: 14px solid var(--wood);
     box-shadow: inset 0 0 0 2px #7a5233, inset 0 0 60px rgba(0,0,0,.45), 0 0 0 2px #3b2414, 0 24px 60px rgba(0,0,0,.5);
     background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(80,165,120,.25), transparent 75%), var(--felt); }
-  #proyectos::before { content: 'EDICIÓN FIUBA 2025 — 2026'; position: absolute; left: 50%; top: -11px; transform: translateX(-50%); padding: 2px 14px; border-radius: 999px; background: var(--wood); color: var(--gold); font: 500 11px var(--mono); letter-spacing: .25em; white-space: nowrap; }
   #proyectos::after { content: ''; position: absolute; inset: 120px 60px 40px; pointer-events: none; border: 2px dashed rgba(232,196,143,.28); border-radius: 160px; }
   .stage, .controls, .player-deck, .pack-zone, .table-wrap { position: relative; z-index: 1; }
   .card, .pack { box-shadow: 0 18px 30px rgba(0,0,0,.45), 0 3px 6px rgba(0,0,0,.35); }
@@ -296,15 +282,6 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
   .controls { display: flex; justify-content: center; align-items: center; gap: 20px; }
   .controls button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; }
   #counter { min-width: 60px; text-align: center; font-size: 13px; }
-  .controls { position: relative; }
-  .chips-bank { position: absolute; right: 8px; bottom: 0; display: flex; gap: 18px; align-items: flex-end; }
-  .controls .stack { position: relative; display: flex; flex-direction: column; align-items: center; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; transition: transform .25s ease; }
-  .controls .stack:hover, .controls .stack[aria-pressed='true'] { transform: translateY(-8px); }
-  .stack:focus-visible { outline-offset: 6px; }
-  .poker { width: 46px; height: 12px; margin-top: -6px; flex: none; border-radius: 50%; background: var(--c); border: 2px dashed rgba(255,255,255,.75); box-shadow: 0 2px 0 rgba(0,0,0,.45), inset 0 -3px 0 rgba(0,0,0,.25); }
-  .stack-top { position: relative; z-index: 1; width: 46px; height: 46px; margin: 0 0 -34px; border-radius: 50%; background: var(--c); border: 3px dashed rgba(255,255,255,.8); box-shadow: 0 0 0 3px var(--c); transform: rotateX(62deg); display: flex; align-items: center; justify-content: center; font: 600 13px var(--mono); color: #10261e; }
-  .stack-name { position: relative; z-index: 1; margin-top: 10px; font: 500 10px var(--mono); letter-spacing: .08em; color: var(--gold); text-shadow: 0 1px 3px #000; white-space: nowrap; }
-  .stack[aria-pressed='true'] .stack-name { color: var(--c); }
 
   /* el tocadiscos va sobre un mueble de madera; la ficha, en un panel oscuro para que se lea */
   .player-deck { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: 40px; padding: 28px; border: 1px solid #2a1a0e; border-radius: 10px;
@@ -335,7 +312,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
   th { text-align: left; font: 500 12px var(--mono); color: var(--muted); padding: 12px 8px; border-bottom: 1px solid var(--line); }
   td { padding: 14px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .plain { color: var(--text); font-weight: 500; }
-  .area { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
+  .area { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   .about { display: flex; flex-wrap: wrap; gap: 40px; padding-top: 80px; }
@@ -351,13 +328,11 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
 
   @media (max-width: 640px) {
     #proyectos { margin-top: 96px; border-width: 8px; border-radius: 28px; padding-left: 14px; padding-right: 14px; }
-    #proyectos::before { font-size: 10px; letter-spacing: .15em; top: -10px; }
     #proyectos::after { inset: 160px 12px 24px; border-radius: 60px; }
     .stage { height: 600px; }
     .card { width: 236px; margin-left: -118px; }
     .player-deck { padding: 18px; }
     .turntable { width: 100%; max-width: 300px; }
-    .chips-bank { display: none; }
   }
 </style>
 
@@ -374,7 +349,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
   let opened = false;
 
   let tech = '';
-  const visible = () => cards.filter((c) => (filter === 'all' || c.dataset.area === filter) && (!tech || c.dataset.stack!.split('|').includes(tech)));
+  const visible = () => cards.filter((c) => (filter === 'all' || c.dataset.areas!.split(' ').includes(filter)) && (!tech || c.dataset.stack!.split('|').includes(tech)));
   document.querySelectorAll<HTMLButtonElement>('[data-tech]').forEach((b) =>
     b.addEventListener('click', () => {
       tech = tech === b.dataset.tech ? '' : b.dataset.tech!; // tocar de nuevo lo apaga
@@ -388,6 +363,10 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
   function layout() {
     const vis = visible();
     const step = window.innerWidth < 640 ? 128 : 235;
+    // el alto sale de la carta más larga (de todas, no solo las filtradas, para que no salte)
+    cards.forEach((c) => (c.hidden = false));
+    const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+    if (tallest) stage.style.height = `${tallest + 64}px`; // 40 de arriba + 24 de aire
     cards.forEach((c) => {
       const j = vis.indexOf(c);
       if (j < 0) { c.hidden = true; return; }
@@ -407,7 +386,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
     const color = cur ? getComputedStyle(cur).getPropertyValue('--c') : '';
     $('#disc-label').style.setProperty('--c', color);
     if (playBtn.getAttribute('aria-pressed') !== 'true') drawEq();
-    if (cur) music.setTrack(cur.dataset.area!, Number(cur.dataset.i));
+    if (cur) music.setTrack(cur.dataset.areas!.split(' ')[0], Number(cur.dataset.i));
   }
 
   const go = (n: number) => {
@@ -437,6 +416,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
     if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
   });
   window.addEventListener('resize', layout);
+  document.fonts.ready.then(() => { if (opened) layout(); });
 
   const player = $('.player');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -496,7 +476,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
 
   document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
     b.addEventListener('click', () => {
-      // tocar de nuevo la ficha activa vuelve a "Todas"
+      // tocar de nuevo el filtro activo vuelve a "Todas"
       filter = b.classList.contains('stack') && filter === b.dataset.filter ? 'all' : b.dataset.filter!;
       document.querySelectorAll<HTMLElement>('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === filter)));
       idx = 0;
@@ -508,7 +488,11 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
     opened = true;
     $('#pack-zone').hidden = true;
     $('#deck').hidden = false;
-    if (animate) cards.forEach((c) => c.classList.add('dealt'));
+    if (animate) {
+      cards.forEach((c) => c.classList.add('dealt'));
+      // se reparten una sola vez: si no, la animación vuelve a correr con cada filtro
+      setTimeout(() => cards.forEach((c) => c.classList.remove('dealt')), cards.length * 90 + 700);
+    }
     hint.textContent = hint.dataset.cards!;
     layout();
   }
