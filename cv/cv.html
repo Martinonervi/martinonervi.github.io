@@ -50,8 +50,8 @@
 <h2>Proyectos</h2>
 <h3>Pipeline distribuido tolerante a fallas — Go, RabbitMQ, Docker <span class="meta">· Sistemas Distribuidos I, 2026</span></h3>
 <ul>
-  <li>Sistema que procesa gigabytes de artículos de Wikipedia para varios clientes en etapas replicadas sobre RabbitMQ. Sobrevive a 37 caídas de nodos por corrida sin perder ni duplicar resultados, y es un 41 % más rápido con 2 GB que la versión anterior.</li>
-  <li>Mi foco: middleware sobre RabbitMQ, log de escritura anticipada (WAL) con snapshots, chaos monkey y pruebas de punta a punta con Docker Compose. github.com/Martinonervi/tp-distribuidos</li>
+  <li>Sistema que procesa gigabytes de artículos de Wikipedia para varios clientes a la vez, en etapas replicadas sobre RabbitMQ. Si se cae un nodo, sigue funcionando sin perder ni duplicar resultados.</li>
+  <li>Recuperación con WAL y snapshots, descarte de duplicados, monitores que eligen líder y reviven nodos caídos, y pruebas de punta a punta con chaos monkey. github.com/Martinonervi/tp-distribuidos</li>
 </ul>
 <h3>Alquiler de bicicletas distribuido — Rust, Actix, Tokio <span class="meta">· Programación Concurrente, 2026</span></h3>
 <ul>
@@ -63,7 +63,7 @@
 </ul>
 <h3>Juego de carreras multijugador — C++17, SDL2, Box2D, Qt <span class="meta">· Taller de Programación, 2025</span></h3>
 <ul>
-  <li>Arquitectura cliente-servidor con servidor autoritativo, sockets y threads, física con Box2D y despliegue en Docker. Me enfoqué en la lógica del servidor. github.com/Martinonervi/TpFinalNeedForSpeed</li>
+  <li>Cliente-servidor con varias partidas a la vez, de hasta 8 jugadores: servidor concurrente que simula la física con Box2D, protocolo binario propio sobre sockets, cliente gráfico en SDL2 y lobby en Qt. github.com/Martinonervi/TpFinalNeedForSpeed</li>
 </ul>
 <p>Más proyectos (redes con SDN, app móvil con Mercado Pago, NLP con transformers) en martinonervi.github.io</p>
 
