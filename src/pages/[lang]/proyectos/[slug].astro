@@ -19,7 +19,7 @@ const a = AREAS[p.area];
 const base = import.meta.env.BASE_URL;
 const { Content } = await render(entry);
 ---
-<Base lang={lang} title={`${p.title} — Martino Nervi`} description={p.summary} altPath={`${base}${other(lang)}/proyectos/${Astro.params.slug}/`}>
+<Base lang={lang} title={`${p.title} — Martino Nervi`} description={p.summary} altPath={`${base}${other(lang)}/proyectos/${Astro.params.slug}/`} image={`${base}portadas/${lang}/${Astro.params.slug}.png`}>
   <article class="wrap project" style={`--c:${a.color};--tint:${a.tint}`}>
     <a href={`${base}${lang}/#proyectos`} class="back">{t.back}</a>
     <header>
