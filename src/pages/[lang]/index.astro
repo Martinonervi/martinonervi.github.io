@@ -24,7 +24,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
   <section class="wrap hero" id="top">
     <div class="hero-text">
       <button type="button" class="mono ping" id="ping" aria-expanded="false" aria-controls="term" aria-label={t.termAria}>$ ping martino.dev — 64 bytes: ttl=online</button>
-      <div class="term" id="term" hidden data-hint={t.termHint} data-help={t.termHelp} data-unknown={t.termUnknown} data-sudo={t.termSudo} data-cv={`${base}cv.pdf`}>
+      <div class="term" id="term" hidden data-hint={t.termHint} data-help={t.termHelp} data-unknown={t.termUnknown} data-sudo={t.termSudo} data-cv={`${base}${lang === 'en' ? 'cv-en.pdf' : 'cv.pdf'}`}>
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="term-out" id="term-out" aria-live="polite"></div>
         <form class="term-form" id="term-form"><span aria-hidden="true">martino@nervi:~$</span><input id="term-in" aria-label="terminal" autocomplete="off" spellcheck="false" /></form>
@@ -34,7 +34,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
       <div class="actions">
         <a class="btn solid" href="https://github.com/Martinonervi">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/martinonervi">LinkedIn</a>
-        <a class="btn" href={`${base}cv.pdf`}>{t.cv}</a>
+        <a class="btn" href={`${base}${lang === 'en' ? 'cv-en.pdf' : 'cv.pdf'}`}>{t.cv}</a>
       </div>
     </div>
     <div class="player-wrap" data-plate={t.plate}>

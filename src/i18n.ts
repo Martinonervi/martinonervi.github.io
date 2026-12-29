@@ -35,7 +35,7 @@ export const UI = {
     aboutText: [
       'Estudio Ingeniería en Informática en la Facultad de Ingeniería de la UBA. Ya tengo el título intermedio y el 75 % de la carrera, y busco mi primera pasantía como desarrollador backend.',
       'Me interesan los sistemas distribuidos: hice un pipeline en Go que sigue procesando aunque se caigan sus nodos y un alquiler de bicicletas en Rust que funciona sin red. También me gusta el desarrollo de software en sí: con una API y un bot de Telegram en Ruby aprendí a trabajar con Scrum, tests automatizados y CI/CD. Y me gustan las redes: programé un NAT sobre una red definida por software y un protocolo para transferir archivos sobre UDP. Entre otras cosas, también hice un juego de carreras multijugador en C++. Todos fueron proyectos en equipo.',
-      'Desde 2025 soy ayudante en Algoritmos y Estructuras de Datos: corrijo trabajos prácticos y parciales, doy clases de apoyo y respondo consultas.',
+      'Desde 2025 soy ayudante en Algoritmos y Estructuras de Datos: corrijo trabajos prácticos y parciales, y respondo consultas.',
       'Me gusta entender cómo funcionan las cosas por dentro y meterme en temas que no conozco. Sistemas distribuidos me encantó, y lo próximo que quiero explorar es la seguridad informática.',
       'La primera mitad de 2027 estoy de intercambio en la UPC, en Barcelona, y en julio vuelvo a Buenos Aires. Puedo trabajar de forma remota desde allá o empezar en julio. Hablo inglés (B2).',
     ],
@@ -70,7 +70,7 @@ export const UI = {
     aboutText: [
       "I study Computer Engineering at the University of Buenos Aires. I've earned the intermediate degree and completed 75% of the program, and I'm looking for my first backend internship.",
       "I'm interested in distributed systems: I've built a Go pipeline that keeps processing even when its nodes crash, and a bike rental system in Rust that works offline. I also enjoy software development itself: building an API and a Telegram bot in Ruby, I learned to work with Scrum, automated tests and CI/CD. And I like networking: I programmed a NAT on a software-defined network and a protocol for transferring files over UDP. Among other things, I've also built a multiplayer racing game in C++. They were all team projects.",
-      "Since 2025 I've been a teaching assistant in Algorithms and Data Structures: I grade assignments and midterms, teach support classes and answer questions.",
+      "Since 2025 I've been a teaching assistant in Algorithms and Data Structures: I grade assignments and midterms, and answer questions.",
       "I like understanding how things work on the inside and getting into topics I don't know yet. I loved distributed systems, and the next thing I want to explore is security.",
       "I'll be on exchange at UPC in Barcelona for the first half of 2027, and back in Buenos Aires in July. I can work remotely from there or start in July. I speak English (B2).",
     ],
