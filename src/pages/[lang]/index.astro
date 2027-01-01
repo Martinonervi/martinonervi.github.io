@@ -16,7 +16,7 @@ const projects = (await getCollection('projects', (e) => e.id.startsWith(`${lang
   .map((e) => ({ ...e.data, slug: e.id.split('/')[1], area: e.data.area as keyof typeof AREAS }));
 const detail = (slug: string) => `${base}${lang}/proyectos/${slug}/`;
 // filtro por tecnología: solo las principales, con cuántos proyectos las usan
-const KEY_TECH = ['Go', 'Rust', 'Python', 'C++17', 'Java', 'Ruby', 'Clojure', 'React Native', 'RabbitMQ', 'Docker', 'PostgreSQL', 'Firebase', 'Mininet', 'Hugging Face Transformers'];
+const KEY_TECH = ['Go', 'Rust', 'Python', 'C++17', 'Java', 'Ruby', 'Clojure', 'Flask', 'React Native', 'RabbitMQ', 'Docker', 'PostgreSQL', 'Firebase', 'Mininet', 'Hugging Face Transformers'];
 const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.includes(tech)).length })).filter((x) => x.n > 0);
 ---
 <Base lang={lang} title={`Martino Nervi — ${t.collection}`} description={t.heroLead} altPath={`${base}${other(lang)}/`}>
@@ -93,7 +93,7 @@ const techs = KEY_TECH.map((tech) => ({ tech, n: projects.filter((p) => p.stack.
           <span class="tear"></span>
           <span class="mono sp">{t.packEdition}</span>
           <span class="pack-title">FIUBA</span>
-          <span class="mono sp">2025 — 2026</span>
+          <span class="mono sp">2024 — 2026</span>
           <span class="mono pill">{projects.length} {t.packCount}</span>
           <span class="mono open">{t.packOpen}</span>
         </button>
